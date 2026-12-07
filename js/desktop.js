@@ -50,15 +50,22 @@
   }
 
   function initFullscreenControls() {
-    if (!D) return;
     const btn = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
-    btn('fsMin', () => D.minimize());
-    btn('fsExit', () => D.toggleFullscreen());
-    btn('fsClose', () => D.close());
-    if (D.onFullscreenChange) D.onFullscreenChange((isFs) => {
-      document.documentElement.classList.toggle('is-fullscreen', isFs);
-    });
-    // also handle browser fullscreen API as fallback
+    if (D) {
+      // Electron desktop app
+      btn('fsMin', () => D.minimize());
+      btn('fsExit', () => D.toggleFullscreen());
+      btn('fsClose', () => D.close());
+      if (D.onFullscreenChange) D.onFullscreenChange((isFs) => {
+        document.documentElement.classList.toggle('is-fullscreen', isFs);
+      });
+    } else {
+      // Browser fallback — show controls for fullscreen exit
+      document.documentElement.classList.add('desktop-app');
+      btn('fsMin', () => { /* no-op in browser */ });
+      btn('fsExit', () => { if (document.fullscreenElement) document.exitFullscreen(); });
+      btn('fsClose', () => { if (document.fullscreenElement) document.exitFullscreen(); });
+    }
     document.addEventListener('fullscreenchange', () => {
       document.documentElement.classList.toggle('is-fullscreen', !!document.fullscreenElement);
     });

@@ -16,7 +16,7 @@
   const V7_DEFAULTS = {
     hand: {
       on: false, model: 'lite', maxHands: 2, confidence: 70, smooth: 60,
-      skeleton: true, skelColor: '#00e5ff', skelWidth: 1.5,
+      skeleton: true, skelColor: '#00e5ff', skelWidth: 1.5, camOpacity: 35,
       gesture: 'pointer', macros: false, macroSlot1: 'none', macroSlot2: 'none',
       xyPad: false, theremin: false, thereminMinHz: 200, thereminMaxHz: 2000,
       grab: false, grabDecay: 80, twoHand: false, pointCloud: false
@@ -740,7 +740,19 @@
     if (S.v7.voiceViz && Voice.active) Voice.draw(ctx, W, H);
     if (S.v7.crowdScan) XO.drawCrowdHeat(ctx, W, H, XO.detector);
     if (S.v7.dropDetect) Drop.update(now, A);
-    if (S.hand.on) Hand.drawSkeleton(ctx, W, H);
+    if (S.hand.on) {
+      // Draw camera feed as background layer when hand tracking is active
+      if (Hand._video && Hand._video.readyState >= 2) {
+        ctx.save();
+        ctx.globalAlpha = S.hand.camOpacity != null ? S.hand.camOpacity / 100 : 0.35;
+        // Mirror the camera so it feels natural
+        ctx.translate(W, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(Hand._video, 0, 0, W, H);
+        ctx.restore();
+      }
+      Hand.drawSkeleton(ctx, W, H);
+    }
     if (S.v7.hudOverlay) XO.drawHudOverlay(ctx, W, H, now);
   };
 })();

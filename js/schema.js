@@ -278,6 +278,7 @@
             t('hand.skeleton', 'Show skeleton'),
             c('hand.skelColor', 'Skeleton colour', { show: 'hand.skeleton' }),
             r('hand.skelWidth', 'Line width', 0.5, 6, 0.5, 'px', { show: 'hand.skeleton' }),
+            r('hand.camOpacity', 'Camera opacity', 0, 100, 1, '%'),
           ],
         },
         {
