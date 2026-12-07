@@ -189,6 +189,7 @@
       D.reset(); G.resetSource();
       XO.loading(false);
       $('#empty').hidden = true;
+      $('#visualName').textContent = '📷 Camera';
       $('#visualFile').textContent = '📷 Camera (live)';
       $('#clearVisual').disabled = false;
       $('#modeTag').textContent = 'CAMERA ' + camVideo.videoWidth + '×' + camVideo.videoHeight;
