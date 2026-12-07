@@ -24,11 +24,13 @@
       <div class="upload">
         <label class="tile">＋ VISUAL<small>VIDEO · IMAGE</small><input id="visualInput" type="file" accept="image/*,video/*" data-route="visual" /></label>
         <label class="tile">＋ 3D MODEL<small>GLB OBJ FBX STL…</small><input id="modelInput" type="file" accept=".glb,.gltf,.obj,.mtl,.fbx,.stl,.ply,.dae,.bin,.png,.jpg,.jpeg,.webp,.tga" multiple data-route="model" /></label>
+        <button class="tile" id="cameraBtn" type="button">📷 CAMERA<small>LIVE FEED</small></button>
         <label class="tile">＋ AUDIO<small>MP3 · M4A · WAV</small><input id="audioInput" type="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg,.flac" data-route="audio" /></label>
       </div>
       <div class="file-row"><span class="file-k">VISUAL</span><span class="file-v" id="visualFile">None</span><button class="x" id="clearVisual" type="button" aria-label="Remove visual" disabled>✕</button></div>
+      <div class="file-row"><span class="file-k">3D LAYER</span><span class="file-v" id="modelFile">None</span><button class="x" id="clearModel" type="button" aria-label="Remove 3D model" disabled>✕</button></div>
       <div class="file-row"><span class="file-k">AUDIO</span><span class="file-v" id="audioName">No audio track loaded</span><button class="x" id="clearAudio" type="button" aria-label="Remove audio" disabled>✕</button></div>
-      <div class="hint">Video plays muted — add the music as the audio track; it drives the effects and goes into the export.</div>`;
+      <div class="hint">Camera and video provide the background. 3D model overlays on top with transparent background. Audio drives the effects.</div>`;
   };
   XO.customs.audioMonitor = (el) => {
     el.innerHTML = `<div class="monitor">${['bass', 'mid', 'high'].map((b) => `<div class="band" data-band="${b}"><span>${b.toUpperCase()}</span><div class="meter"><i></i><b></b></div><em></em></div>`).join('')}
@@ -163,13 +165,79 @@
   ['dragleave', 'drop'].forEach((t) => window.addEventListener(t, (e) => { e.preventDefault(); if (t === 'drop' || e.target === document.documentElement) stage.classList.remove('dragover'); }));
   window.addEventListener('drop', (e) => { e.preventDefault(); stage.classList.remove('dragover'); if (e.dataTransfer && e.dataTransfer.files.length) routeFiles(e.dataTransfer.files); });
 
+  /* ---- camera as media source ---- */
+  const camVideo = document.createElement('video');
+  camVideo.muted = true; camVideo.playsInline = true; camVideo.setAttribute('playsinline', '');
+  let camStream = null;
+
+  async function startCamera() {
+    A.ensureContext();
+    try {
+      XO.loading(true, 'STARTING CAMERA');
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }
+      });
+      stopCamera(true); // stop any existing stream
+      if (V.kind === 'image' || (V.kind === 'video' && !V.is3DOverlay)) {
+        video.pause(); video.removeAttribute('src'); video.load();
+        if (V.url) URL.revokeObjectURL(V.url);
+      }
+      camStream = stream;
+      camVideo.srcObject = stream;
+      await camVideo.play();
+      Object.assign(V, { kind: 'video', src: camVideo, w: camVideo.videoWidth, h: camVideo.videoHeight, url: '', name: 'Camera', file: null, isCamera: true }); V.ver++;
+      D.reset(); G.resetSource();
+      XO.loading(false);
+      $('#empty').hidden = true;
+      $('#visualFile').textContent = '📷 Camera (live)';
+      $('#clearVisual').disabled = false;
+      $('#modeTag').textContent = 'CAMERA ' + camVideo.videoWidth + '×' + camVideo.videoHeight;
+      $('#duration').textContent = 'LIVE';
+      $('#timecode').textContent = camVideo.videoWidth + '×' + camVideo.videoHeight;
+      updateTimelineEnabled(); applyOutputSize();
+      XO.toast('Camera active');
+    } catch (e) {
+      XO.loading(false);
+      XO.toast('Camera error: ' + e.message, true);
+    }
+  }
+
+  function stopCamera(silent) {
+    if (camStream) {
+      camStream.getTracks().forEach(t => t.stop());
+      camStream = null;
+      camVideo.srcObject = null;
+    }
+    if (V.isCamera) {
+      Object.assign(V, { kind: null, src: null, w: 0, h: 0, url: '', name: '', file: null, isCamera: false }); V.ver++;
+      if (!silent) {
+        D.reset(); G.resetSource();
+        $('#visualFile').textContent = 'None'; $('#clearVisual').disabled = true;
+        $('#modeTag').textContent = 'LIVE PREVIEW';
+      }
+    }
+  }
+
+  /* ---- 3D overlay layer (independent of main visual) ---- */
+  let modelOverlay = false; // true when a 3D model is loaded as an overlay
+
   function releaseVisual() {
+    stopCamera();
     video.pause(); video.removeAttribute('src'); video.load();
     if (V.url) URL.revokeObjectURL(V.url);
-    if (V.kind === 'model') M.unload();
-    Object.assign(V, { kind: null, src: null, w: 0, h: 0, url: '', name: '', file: null }); V.ver++;
+    if (V.kind === 'model' && !modelOverlay) M.unload();
+    Object.assign(V, { kind: null, src: null, w: 0, h: 0, url: '', name: '', file: null, isCamera: false }); V.ver++;
     D.reset(); G.resetSource();
+    if (!modelOverlay) { stage.classList.remove('model-mode'); modelControls(false); }
+  }
+
+  function releaseModelOverlay() {
+    if (!modelOverlay) return;
+    M.unload();
+    modelOverlay = false;
     stage.classList.remove('model-mode'); modelControls(false);
+    if ($('#modelFile')) { $('#modelFile').textContent = 'None'; }
+    if ($('#clearModel')) { $('#clearModel').disabled = true; }
   }
   function visualLoaded(kind, name) {
     $('#empty').hidden = true;
@@ -218,20 +286,34 @@
   async function setModel(files) {
     XO.loading(true, 'LOADING 3D'); $('#modeTag').textContent = 'LOADING 3D';
     try {
-      if (V.kind && V.kind !== 'model') releaseVisual();
       const info = await M.load(files);
-      MEDIA.model = files.slice(); MEDIA.visual = null;
-      D.reset(); G.resetSource();
-      Object.assign(V, { kind: 'model', src: null, w: 0, h: 0, url: '', name: info.name }); V.ver++;
+      MEDIA.model = files.slice();
+      // If we already have a visual source (video/camera/image), keep it and use 3D as overlay
+      if (V.kind === 'video' || V.kind === 'image') {
+        modelOverlay = true;
+      } else {
+        // No visual source — 3D is the only source
+        D.reset(); G.resetSource();
+        Object.assign(V, { kind: 'model', src: null, w: 0, h: 0, url: '', name: info.name }); V.ver++;
+        modelOverlay = false;
+      }
       const sel = $('#animationSelect'); sel.innerHTML = '';
       if (info.clips.length) info.clips.forEach((n, i) => { const o = document.createElement('option'); o.value = String(i); o.textContent = n; sel.append(o); });
       else sel.innerHTML = '<option>No animation clips in this model</option>';
       if (info.clips.length) M.selectClip(0);
       modelControls(true); stage.classList.add('model-mode');
       $('#modelInfo').textContent = info.format.toUpperCase() + ' · ' + (info.clips.length ? info.clips.length + ' clip' + (info.clips.length > 1 ? 's' : '') : 'no animation');
-      $('#timecode').textContent = info.clips.length ? info.clips.length + ' CLIP' + (info.clips.length > 1 ? 'S' : '') : 'STATIC MODEL';
-      $('#duration').textContent = '3D';
-      visualLoaded('model', info.name);
+      if ($('#modelFile')) { $('#modelFile').textContent = info.name; }
+      if ($('#clearModel')) { $('#clearModel').disabled = false; }
+      if (!modelOverlay) {
+        $('#timecode').textContent = info.clips.length ? info.clips.length + ' CLIP' + (info.clips.length > 1 ? 'S' : '') : 'STATIC MODEL';
+        $('#duration').textContent = '3D';
+        visualLoaded('model', info.name);
+      } else {
+        // Update mode tag to show combined
+        const bg = V.isCamera ? 'CAMERA' : (V.kind === 'video' ? 'VIDEO' : 'IMAGE');
+        $('#modeTag').textContent = bg + ' + 3D';
+      }
       if (info.clips.length && A.isPlaying()) M.playAnim();
       setModelPlayLabel();
       if (info.warnings.length) XO.toast('Model loaded, but these files were missing: ' + info.warnings.slice(0, 4).join(', ') + '. Select them together with the model.', true, 9000);
@@ -245,10 +327,19 @@
     } finally { XO.loading(false); }
   }
   document.addEventListener('click', (e) => {
-    if (e.target.id === 'clearVisual') {
-      releaseVisual(); MEDIA.visual = null; MEDIA.model = null; $('#empty').hidden = false;
-      $('#visualName').textContent = 'No visual loaded'; $('#visualFile').textContent = 'None'; $('#timecode').textContent = '00:00.00'; $('#duration').textContent = '--:--';
-      $('#modeTag').textContent = 'LIVE PREVIEW'; $('#clearVisual').disabled = true; updateTimelineEnabled(); applyOutputSize();
+    if (e.target.id === 'cameraBtn') {
+      if (V.isCamera) { stopCamera(); if (!modelOverlay) { $('#empty').hidden = false; $('#modeTag').textContent = 'LIVE PREVIEW'; } }
+      else startCamera();
+    } else if (e.target.id === 'clearVisual') {
+      releaseVisual(); MEDIA.visual = null; if (!modelOverlay) { MEDIA.model = null; }
+      $('#empty').hidden = !!modelOverlay;
+      $('#visualName').textContent = 'No visual loaded'; $('#visualFile').textContent = 'None';
+      if (!modelOverlay) { $('#timecode').textContent = '00:00.00'; $('#duration').textContent = '--:--'; }
+      $('#modeTag').textContent = modelOverlay ? '3D' : 'LIVE PREVIEW'; $('#clearVisual').disabled = true; updateTimelineEnabled(); applyOutputSize();
+    } else if (e.target.id === 'clearModel') {
+      releaseModelOverlay(); MEDIA.model = null;
+      if (!V.kind) { $('#empty').hidden = false; $('#modeTag').textContent = 'LIVE PREVIEW'; }
+      else { $('#modeTag').textContent = V.isCamera ? 'CAMERA' : V.kind.toUpperCase(); }
     } else if (e.target.id === 'clearAudio') {
       A.unload(); MEDIA.audio = null; $('#audioName').textContent = 'No audio track loaded'; $('#clearAudio').disabled = true; $('#audioTag').textContent = 'AUDIO OFF'; updateTimelineEnabled(); updateExportInfo();
     } else if (e.target.id === 'clearBg') { G.setBgImage(null); MEDIA.bg = null; $('#bgName').textContent = 'No background image'; }
@@ -285,7 +376,7 @@
   $('#tapBtn').addEventListener('click', () => { const b = A.tap(performance.now()); if (S.audio.bpmMode !== 'tap') { S.audio.bpmMode = 'tap'; XO.syncKey('audio.bpmMode'); XO.evalShow(); } if (b) XO.toast('Tap tempo: ' + b + ' BPM'); });
 
   /* =========================== transport =========================== */
-  function anyPlaying() { return (V.kind === 'video' && !video.paused) || A.isPlaying() || (V.kind === 'model' && M.animPlaying); }
+  function anyPlaying() { return (V.kind === 'video' && !(V.isCamera ? camVideo.paused : video.paused)) || V.isCamera || A.isPlaying() || (V.kind === 'model' && M.animPlaying) || modelOverlay; }
   async function playAll() {
     if (!V.kind && !A.loaded) { XO.toast('Load a visual or an audio track first.'); return; }
     const c = A.ensureContext(), jobs = [];
@@ -835,9 +926,14 @@
     const W = canvas.width, H = canvas.height;
 
     let src = null, sw = 0, sh = 0, is3D = false, ver = V.ver;
+    // Determine the main visual source (camera uses camVideo instead of the file video)
+    const activeSrc = V.isCamera ? camVideo : video;
     if (V.kind === 'image') { src = V.src; sw = V.w; sh = V.h; }
-    else if (V.kind === 'video' && video.videoWidth > 0 && !(xo && xo.noSource)) { src = video; sw = video.videoWidth; sh = video.videoHeight; ver = xo ? V.ver * 1e6 + xo.index + 1 : hasRVFC ? V.ver * 1e6 + videoFrames : now; }
-    else if (V.kind === 'model') {
+    else if (V.kind === 'video' && !(xo && xo.noSource)) {
+      const vw = activeSrc.videoWidth;
+      if (vw > 0) { src = activeSrc; sw = vw; sh = activeSrc.videoHeight; ver = xo ? V.ver * 1e6 + xo.index + 1 : V.isCamera ? now : (hasRVFC ? V.ver * 1e6 + videoFrames : now); }
+    }
+    else if (V.kind === 'model' && !modelOverlay) {
       if (S.model.burstAuto && M.dust.phase === 'idle' && A.trigger('burst', S.model.burstBand, S.model.burstThr / 100, S.model.burstCooldown, now)) M.triggerBurst(now);
       src = M.render(dt, W, H, now, time, A.energy(S.model.wireBand)); is3D = true; ver = now;
       if (src) { sw = src.width; sh = src.height; }
@@ -846,6 +942,13 @@
     const out = G.render({ src, sw, sh, srcVersion: ver, W, H, time, is3D, energy: A.energy, focus: lastMain });
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
     ctx.drawImage(out, 0, 0, W, H);
+
+    // 3D overlay: render model on top of the main visual with transparent background
+    if (modelOverlay && M.loaded) {
+      if (S.model.burstAuto && M.dust.phase === 'idle' && A.trigger('burst', S.model.burstBand, S.model.burstThr / 100, S.model.burstCooldown, now)) M.triggerBurst(now);
+      const modelCanvas = M.render(dt, W, H, now, time, A.energy(S.model.wireBand));
+      if (modelCanvas) { ctx.drawImage(modelCanvas, 0, 0, W, H); }
+    }
 
     // blob detection
     if (src && S.blob.on) {

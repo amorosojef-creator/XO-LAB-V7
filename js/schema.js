@@ -66,6 +66,7 @@
         },
       ],
     },
+
     /* ============ 02 3D ============ */
     {
       id: 'model', tab: '3D', title: '3D OBJECT', sub: '02 / MODEL',
@@ -131,200 +132,10 @@
         },
       ],
     },
-    /* ============ 03 BLOB ============ */
+
+    /* ============ 03 V7 — CORE FEATURES ============ */
     {
-      id: 'blob', tab: 'Blob', title: 'BLOB TRACKING', sub: '03 / DETECT',
-      icon: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/>',
-      sections: [
-        {
-          title: 'Detection', custom: 'trackStatus', controls: [
-            t('blob.on', 'Blob tracking'), seg('blob.detect', 'Track', [['bright', 'BRIGHT'], ['dark', 'DARK'], ['motion', 'MOTION']]),
-            r('blob.sens', 'Sensitivity', 0, 100, 1, ''), r('blob.maxBlobs', 'Max blobs', 1, 24, 1, ''), r('blob.minCells', 'Min blob size', 1, 80, 1, ''), r('blob.smooth', 'Track smoothing', 0, 95, 1, '%'),
-            seg('blob.detectOn', 'Detect on', [['source', 'ORIGINAL'], ['filtered', 'FILTERED']], { adv: true }),
-          ],
-        },
-        {
-          title: 'Box size', controls: [
-            r('blob.padding', 'Padding', 0, 60, 1, 'px'), t('blob.fixed', 'Fixed size'), r('blob.fixedSize', 'Fixed size', 10, 400, 1, 'px', { show: 'blob.fixed' }),
-            t('blob.square', 'Square lock'), r('blob.minSize', 'Min box size', 4, 200, 1, 'px', { adv: true }), r('blob.maxSize', 'Max box size', 40, 1200, 10, 'px', { adv: true }),
-          ],
-        },
-        {
-          title: 'Shape & style', colorGroup: 'blob', controls: [
-            sel('blob.shape', 'Shape', [['rect', 'Rectangle'], ['square', 'Square'], ['circle', 'Circle'], ['rounded', 'Rounded'], ['brackets', 'Corner brackets only'], ['cross', 'Crosshair only'], ['reticle', 'Target reticle'], ['double', 'Double box'], ['dashed', 'Dashed box'], ['hex', 'Hexagon'], ['glow', 'Glow orb (classic)']]),
-            r('blob.lineW', 'Line thickness', 0.5, 6, 0.1, 'px'),
-            sel('blob.style', 'Inside the box', [['outline', 'Outline only'], ['filled', 'Filled'], ['invert', 'Inverted'], ['threshold', 'Threshold 1-bit'], ['pixel', 'Pixelated'], ['blur', 'Blurred / frosted'], ['zoom', 'Zoomed (magnifier)'], ['tint', 'Colour tint'], ['glitch', 'Glitch split']]),
-            r('blob.styledPct', 'Boxes styled', 0, 100, 1, '%', { show: '!blob.style=outline' }), t('blob.styleFlash', 'Style flashes on hits (all boxes)'),
-          ],
-        },
-        { title: 'Link lines', colorGroup: 'blob', controls: [sel('blob.link', 'Links', [['mst', 'Spanning tree'], ['chain', 'Chain'], ['near', 'Nearest neighbours'], ['center', 'To main blob'], ['none', 'None']]), r('blob.linkW', 'Thickness', 0.5, 6, 0.1, 'px'), r('blob.linkOpacity', 'Opacity', 5, 100, 1, '%'), t('blob.linkDash', 'Dashed')] },
-        {
-          title: 'Labels & text', colorGroup: 'blob', controls: [
-            sel('blob.labelMode', 'Label shows', [['id', 'ID (OBJ 07)'], ['conf', 'Confidence'], ['coords', 'Coordinates'], ['rand', 'Random number'], ['hex', 'Hex code'], ['word', 'Word'], ['wordnum', 'Word + number'], ['mixed', 'Mixed (cycle)'], ['none', 'No label']]),
-            r('blob.fontSize', 'Font size', 7, 32, 1, 'px'), seg('blob.labelPos', 'Position', [['top', 'TOP'], ['bottom', 'BOTTOM'], ['inside', 'INSIDE'], ['random', 'RANDOM']]),
-            t('blob.upper', 'Uppercase'), t('blob.coords', 'X/Y under main boxes'), t('blob.readout', 'HUD readout'),
-            { type: 'text', k: 'blob.customWords', label: 'Custom words (comma or new line)', placeholder: 'YOUR DJ NAME, VENUE, …' },
-          ],
-        },
-        {
-          title: 'Random characters', controls: [
-            sel('blob.glyphs', 'Glyphs', [['latin', 'A–Z 0–9'], ['latin+sym', 'A–Z 0–9 + symbols'], ['katakana', 'Katakana'], ['all', 'All']]),
-            r('blob.scrSpeed', 'Scramble speed', 1, 60, 1, '/s'), r('blob.resolve', 'Resolve time', 50, 2000, 10, 'ms'), t('blob.reroll', 'New word on each hit'), r('blob.scrAudio', 'Audio drives scramble', 0, 100, 1, '%'),
-          ],
-        },
-        {
-          title: 'Audio reaction', controls: [
-            sel('blob.band', 'Reacts to', BANDS), r('blob.bandThr', 'Hit threshold', 10, 100, 1, '%'), r('blob.bandCooldown', 'Cooldown', 40, 2000, 10, 'ms'),
-            { type: 'hint', text: 'Each reaction: 0 = off.' },
-            r('blob.rFlash', 'Flash inverted', 0, 100, 1, '%'), r('blob.rGrow', 'Grow', 0, 100, 1, '%'), r('blob.rJitter', 'Jitter / shake', 0, 100, 1, '%'),
-            r('blob.rScramble', 'Scramble on hit', 0, 100, 1, '%'), r('blob.rColor', 'Colour shift to accent', 0, 100, 1, '%'), r('blob.rLine', 'Line pulse', 0, 100, 1, '%'), r('blob.rGhost', 'Ghost boxes', 0, 100, 1, '%'),
-            t('blob.accentOn', 'Accent colour on main blob'),
-          ],
-        },
-      ],
-    },
-    /* ============ 04 FX ============ */
-    {
-      id: 'fx', tab: 'FX', title: 'FX', sub: '04 / FILTERS + DOF',
-      icon: '<path d="M4 20L20 4M6 4v4M4 6h4M17 15v4M15 17h4M11 3.5l1 1M3.5 11l1 1"/>',
-      sections: [
-        { title: 'Filters', custom: 'filterStack', colorGroup: 'fxc' },
-        {
-          title: 'Depth of field', controls: [
-            t('dof.on', 'Depth of field'), seg('dof.shape', 'Focus shape', [['circle', 'CIRCLE'], ['hband', 'TILT-SHIFT'], ['vband', 'VERTICAL']]),
-            t('dof.follow', 'Focus follows main blob'), r('dof.fx', 'Focus X', 0, 100, 1, '%', { show: '!dof.follow' }), r('dof.fy', 'Focus Y', 0, 100, 1, '%', { show: '!dof.follow' }),
-            r('dof.size', 'Focus size', 2, 80, 1, '%'), r('dof.falloff', 'Falloff', 1, 100, 1, '%'), r('dof.amount', 'Blur amount', 0, 100, 1, '%'), r('dof.bokeh', 'Bokeh highlights', 0, 100, 1, '%'),
-            { type: 'hint', text: 'Focus-area blur (video has no depth data). Drag on the stage to place the focus.' },
-          ],
-        },
-      ],
-    },
-    /* ============ 05 STROBE ============ */
-    {
-      id: 'strobe', tab: 'Strobe', title: 'STROBE', sub: '05 / FLASH',
-      icon: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
-      sections: [
-        {
-          title: 'Strobe', custom: 'strobePad', colorGroup: 'strobe', controls: [
-            t('strobe.on', 'Strobe on'),
-            sel('strobe.type', 'Type', [['invert', 'Invert (negative)'], ['white', 'White flash'], ['color', 'Colour flash'], ['blackout', 'Black-out'], ['cycle', 'Colour cycle']]),
-            c('strobe.color', 'Flash colour', { show: 'strobe.type=color' }),
-            seg('strobe.rate', 'Rate', [['bpm', 'BPM SYNC'], ['hz', 'FREE HZ'], ['audio', 'AUDIO HIT']]),
-            seg('strobe.div', 'Note', [['1/1', '1/1'], ['1/2', '1/2'], ['1/4', '1/4'], ['1/8', '1/8'], ['1/16', '1/16']], { show: 'strobe.rate=bpm' }),
-            r('strobe.hz', 'Speed', 0.5, 15, 0.5, 'Hz', { show: 'strobe.rate=hz' }),
-            sel('strobe.band', 'Trigger band', BANDS_ON, { show: 'strobe.rate=audio' }), r('strobe.thr', 'Trigger threshold', 10, 100, 1, '%', { show: 'strobe.rate=audio' }),
-            r('strobe.duty', 'Flash length', 5, 90, 1, '%'), r('strobe.intensity', 'Intensity', 5, 100, 1, '%'), t('strobe.fade', 'Fade out'),
-            seg('strobe.layer', 'Layer', [['top', 'OVER EVERYTHING'], ['under', 'UNDER HUD']]),
-          ],
-        },
-      ],
-    },
-    /* ============ 06 COLOR ============ */
-    {
-      id: 'color', tab: 'Color', title: 'COLOR', sub: '06 / PALETTE',
-      icon: '<circle cx="12" cy="12" r="8.5"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 20.5c-1.5 0-2-1.2-1.2-2.4.8-1.2 0-2.6-1.4-2.6"/>',
-      sections: [
-        { title: 'Palettes', custom: 'palettes' },
-        { title: 'Background', id: 'cg-bg', controls: [c('bg.color', 'Solid colour'), c('bg.g1', 'Gradient stop 1'), c('bg.g2', 'Gradient stop 2'), c('bg.g3', 'Gradient stop 3')] },
-        { title: 'Blob HUD', id: 'cg-blob', controls: [c('blob.cBox', 'Box'), c('blob.cBracket', 'Corner brackets'), c('blob.cCross', 'Crosshair'), c('blob.cLabelBg', 'Label background'), c('blob.cLabelText', 'Label text'), c('blob.cLine', 'Link lines'), c('blob.cAccent', 'Accent (main blob)'), c('blob.cTint', 'Inside tint / fill')] },
-        { title: '3D', id: 'cg-model', controls: [c('model.cWire', 'Wireframe line'), c('model.cSolid', 'Material colour / tint'), c('model.cRim', 'Metal rim glow'), c('model.cDust', 'Dust')] },
-        { title: '3D scene effects', id: 'cg-scene', controls: [c('scene.cStars', 'Stars'), c('scene.cMotes', 'Particles'), c('scene.cRing', 'Spectrum ring'), c('scene.cGrid', 'Grid floor'), c('scene.cLaser', 'Lasers'), c('scene.cFog', 'Fog')] },
-        { title: 'Strobe', id: 'cg-strobe', controls: [c('strobe.color', 'Flash colour'), c('strobe.p1', 'Cycle 1'), c('strobe.p2', 'Cycle 2'), c('strobe.p3', 'Cycle 3'), c('strobe.p4', 'Cycle 4')] },
-        { title: 'Filters', id: 'cg-fxc', controls: [c('fxc.ink', 'Halftone / dither ink'), c('fxc.paper', 'Halftone / dither paper'), c('fxc.duoA', 'Duotone shadows'), c('fxc.duoB', 'Duotone highlights'), c('fxc.edge', 'Edge / neon line'), c('fxc.t1', 'Thermal cold'), c('fxc.t2', 'Thermal mid'), c('fxc.t3', 'Thermal hot'), c('fxc.ascii', 'ASCII ink'), c('fxc.asciiBg', 'ASCII background'), c('fxc.tint', 'Infrared / X-ray tint'), c('fxc.led', 'LED colour')] },
-      ],
-    },
-    /* ============ 07 EXPORT ============ */
-    {
-      id: 'output', tab: 'Export', title: 'EXPORT', sub: '07 / OUTPUT',
-      icon: '<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 13v7h16v-7"/>',
-      sections: [
-        {
-          title: 'Timeline · trim', custom: 'timeline', controls: [
-            r('out.aVol', 'Track volume in the export', 0, 150, 1, '%', { lock: true }),
-            seg('out.durMode', 'Export length', [['audio', 'MATCH AUDIO CLIP'], ['custom', 'CUSTOM']], { lock: true }),
-            r('out.dur', 'Custom length', 1, 600, 0.5, 's', { show: 'out.durMode=custom', lock: true }),
-            seg('out.extend', 'If longer than the audio clip', [['silence', 'SILENCE'], ['loop', 'LOOP AUDIO']], { show: 'out.durMode=custom', lock: true }),
-            r('out.vFadeIn', 'Fade visuals in from black', 0, 10, 0.1, 's', { lock: true }), r('out.vFadeOut', 'Fade visuals out to black', 0, 10, 0.1, 's', { lock: true }),
-          ],
-        },
-        {
-          title: 'Output', controls: [
-            seg('out.aspect', 'Aspect', [['source', 'SOURCE'], ['16:9', '16:9'], ['9:16', '9:16'], ['1:1', '1:1'], ['4:5', '4:5']], { lock: true }),
-            seg('out.size', 'Size (MATCH = source resolution)', [['720', '720p'], ['1080', '1080p'], ['1440', '1440p'], ['2160', '4K'], ['source', 'MATCH'], ['custom', 'CUSTOM']], { lock: true }),
-            { type: 'number', k: 'out.customW', label: 'Width', min: 64, max: 8192, show: 'out.size=custom', lock: true }, { type: 'number', k: 'out.customH', label: 'Height', min: 64, max: 8192, show: 'out.size=custom', lock: true },
-            seg('out.fps', 'Frame rate', [['24', '24'], ['30', '30'], ['60', '60']], { lock: true }),
-            seg('out.vq', 'Video quality', [['medium', 'SMALL FILE'], ['high', 'HIGH'], ['veryhigh', 'MAX']], { lock: true }),
-            seg('out.container', 'Format', [['auto', 'AUTO (MP4)'], ['mov', 'MOV']], { lock: true, adv: true }),
-            seg('out.quality', 'Live preview quality', [['50', '50%'], ['75', '75%'], ['100', '100%']]),
-          ],
-        },
-        {
-          title: 'Include in export', controls: [
-            t('out.incHud', 'Blob HUD'), t('out.incStrobe', 'Strobe'), t('out.incDof', 'Depth of field'),
-          ],
-        },
-        { title: 'Render', custom: 'renderBox' },
-        { title: 'Scenes', custom: 'scenes' },
-      ],
-    },
-    /* ============ 08 HAND ============ */
-    {
-      id: 'hand', tab: 'Hand', title: 'HAND TRACKING', sub: '08 / GESTURE',
-      icon: '<path d="M18 8.5V3a1 1 0 0 0-2 0v5M14 7.5V2a1 1 0 0 0-2 0v6M10 8.5V4a1 1 0 0 0-2 0v7M6 12V8a1 1 0 0 0-2 0v7c0 5 3 7 8 7s8-3 8-7v-3a1 1 0 0 0-2 0"/>',
-      sections: [
-        {
-          title: 'Tracking', controls: [
-            t('hand.on', 'Hand tracking'),
-            seg('hand.model', 'Model', [['lite', 'LITE'], ['full', 'FULL']], { show: 'hand.on' }),
-            r('hand.maxHands', 'Max hands', 1, 4, 1, '', { show: 'hand.on' }),
-            r('hand.confidence', 'Min confidence', 20, 100, 1, '%', { show: 'hand.on' }),
-            r('hand.smooth', 'Smoothing', 0, 95, 1, '%', { show: 'hand.on' }),
-          ],
-        },
-        {
-          title: 'Skeleton overlay', colorGroup: 'hand', controls: [
-            t('hand.skeleton', 'Show skeleton'),
-            c('hand.skelColor', 'Skeleton colour', { show: 'hand.skeleton' }),
-            r('hand.skelWidth', 'Line width', 0.5, 6, 0.5, 'px', { show: 'hand.skeleton' }),
-            r('hand.camOpacity', 'Camera opacity', 0, 100, 1, '%'),
-          ],
-        },
-        {
-          title: 'Gesture control', controls: [
-            sel('hand.gesture', 'Primary gesture', [['pointer', 'Point to control'], ['grab', 'Grab & throw'], ['scale', 'Two-hand scale'], ['theremin', 'Finger theremin']]),
-            t('hand.macros', 'Gesture macros'),
-            sel('hand.macroSlot1', 'Fist action', [['none', 'None'], ['strobe', 'Toggle strobe'], ['invert', 'Invert colours'], ['freeze', 'Freeze frame'], ['burst', 'Burst model']], { show: 'hand.macros' }),
-            sel('hand.macroSlot2', 'Open palm action', [['none', 'None'], ['strobe', 'Toggle strobe'], ['invert', 'Invert colours'], ['freeze', 'Freeze frame'], ['burst', 'Burst model']], { show: 'hand.macros' }),
-          ],
-        },
-        {
-          title: 'XY Pad mode', controls: [
-            t('hand.xyPad', 'XY Pad (index finger)'),
-            { type: 'hint', text: 'Maps your index fingertip to an XY pad — X/Y position drives any two parameters you assign in Settings.' },
-          ],
-        },
-        {
-          title: 'Finger theremin', controls: [
-            t('hand.theremin', 'Theremin mode'),
-            r('hand.thereminMinHz', 'Min frequency', 50, 1000, 10, 'Hz', { show: 'hand.theremin' }),
-            r('hand.thereminMaxHz', 'Max frequency', 500, 8000, 50, 'Hz', { show: 'hand.theremin' }),
-            { type: 'hint', text: 'Hand height controls pitch, distance from centre controls volume. Uses Web Audio oscillator.' },
-          ],
-        },
-        {
-          title: 'Advanced hand modes', controls: [
-            t('hand.grab', 'Grab & throw physics'),
-            r('hand.grabDecay', 'Throw decay', 10, 100, 1, '%', { show: 'hand.grab' }),
-            t('hand.twoHand', 'Two-hand scale & rotate'),
-            t('hand.pointCloud', 'Point cloud from hands'),
-            { type: 'hint', text: 'Grab & throw lets you flick 3D objects. Two-hand mode uses the distance between your hands to zoom/rotate. Point cloud maps hand landmarks as particles.' },
-          ],
-        },
-      ],
-    },
-    /* ============ 09 V7 — CORE FEATURES ============ */
-    {
-      id: 'v7', tab: 'Live', title: 'LIVE FX', sub: '09 / CORE',
+      id: 'v7', tab: 'Live', title: 'LIVE FX', sub: '03 / LIVE',
       icon: '<path d="M12 2l3 6 6 1-4.5 4 1.5 6-6-3.5L6 19l1.5-6L3 9l6-1z"/>',
       sections: [
         {
@@ -397,9 +208,27 @@
         },
       ],
     },
-    /* ============ 10 FX+ — POST-PROCESSING ============ */
+
+    /* ============ 04 FX ============ */
     {
-      id: 'fxplus', tab: 'FX+', title: 'POST-FX', sub: '10 / PROCESS',
+      id: 'fx', tab: 'FX', title: 'FX', sub: '04 / FILTERS + DOF',
+      icon: '<path d="M4 20L20 4M6 4v4M4 6h4M17 15v4M15 17h4M11 3.5l1 1M3.5 11l1 1"/>',
+      sections: [
+        { title: 'Filters', custom: 'filterStack', colorGroup: 'fxc' },
+        {
+          title: 'Depth of field', controls: [
+            t('dof.on', 'Depth of field'), seg('dof.shape', 'Focus shape', [['circle', 'CIRCLE'], ['hband', 'TILT-SHIFT'], ['vband', 'VERTICAL']]),
+            t('dof.follow', 'Focus follows main blob'), r('dof.fx', 'Focus X', 0, 100, 1, '%', { show: '!dof.follow' }), r('dof.fy', 'Focus Y', 0, 100, 1, '%', { show: '!dof.follow' }),
+            r('dof.size', 'Focus size', 2, 80, 1, '%'), r('dof.falloff', 'Falloff', 1, 100, 1, '%'), r('dof.amount', 'Blur amount', 0, 100, 1, '%'), r('dof.bokeh', 'Bokeh highlights', 0, 100, 1, '%'),
+            { type: 'hint', text: 'Focus-area blur (video has no depth data). Drag on the stage to place the focus.' },
+          ],
+        },
+      ],
+    },
+
+    /* ============ 05 FX+ — POST-PROCESSING ============ */
+    {
+      id: 'fxplus', tab: 'FX+', title: 'POST-FX', sub: '05 / POST-FX',
       icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/>',
       sections: [
         {
@@ -492,9 +321,10 @@
         },
       ],
     },
-    /* ============ 11 VIZ — AUDIO VISUALIZERS + MOTION ============ */
+
+    /* ============ 06 VIZ — AUDIO VISUALIZERS + MOTION ============ */
     {
-      id: 'viz', tab: 'Viz', title: 'VISUALIZERS', sub: '11 / AUDIO + MOTION',
+      id: 'viz', tab: 'Viz', title: 'VISUALIZERS', sub: '06 / VISUALIZERS',
       icon: '<path d="M4 12h2v4H4zM8 8h2v8H8zM12 4h2v16h-2zM16 9h2v6h-2zM20 11h2v2h-2z"/>',
       sections: [
         {
@@ -588,9 +418,10 @@
         },
       ],
     },
-    /* ============ 12 OVERLAY — TEXT + ATMOSPHERE ============ */
+
+    /* ============ 07 OVERLAY — TEXT + ATMOSPHERE ============ */
     {
-      id: 'overlay', tab: 'Layer', title: 'OVERLAYS', sub: '12 / TEXT + ATMO',
+      id: 'overlay', tab: 'Layer', title: 'OVERLAYS', sub: '07 / TEXT + ATMOSPHERE',
       icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6"/>',
       sections: [
         {
@@ -710,9 +541,10 @@
         },
       ],
     },
-    /* ============ 13 COLOR+ — COLOR GRADING ============ */
+
+    /* ============ 08 COLOR+ — COLOR GRADING ============ */
     {
-      id: 'grade', tab: 'Grade', title: 'COLOR GRADE', sub: '13 / GRADING',
+      id: 'grade', tab: 'Grade', title: 'COLOR GRADE', sub: '08 / COLOR GRADING',
       icon: '<circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/><path d="M11 12a4 4 0 0 0 0-5M13 12a4 4 0 0 1 0-5"/>',
       sections: [
         {
@@ -750,6 +582,187 @@
         },
       ],
     },
+
+    /* ============ 09 BLOB ============ */
+    {
+      id: 'blob', tab: 'Blob', title: 'BLOB TRACKING', sub: '09 / DETECT',
+      icon: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/>',
+      sections: [
+        {
+          title: 'Detection', custom: 'trackStatus', controls: [
+            t('blob.on', 'Blob tracking'), seg('blob.detect', 'Track', [['bright', 'BRIGHT'], ['dark', 'DARK'], ['motion', 'MOTION']]),
+            r('blob.sens', 'Sensitivity', 0, 100, 1, ''), r('blob.maxBlobs', 'Max blobs', 1, 24, 1, ''), r('blob.minCells', 'Min blob size', 1, 80, 1, ''), r('blob.smooth', 'Track smoothing', 0, 95, 1, '%'),
+            seg('blob.detectOn', 'Detect on', [['source', 'ORIGINAL'], ['filtered', 'FILTERED']], { adv: true }),
+          ],
+        },
+        {
+          title: 'Box size', controls: [
+            r('blob.padding', 'Padding', 0, 60, 1, 'px'), t('blob.fixed', 'Fixed size'), r('blob.fixedSize', 'Fixed size', 10, 400, 1, 'px', { show: 'blob.fixed' }),
+            t('blob.square', 'Square lock'), r('blob.minSize', 'Min box size', 4, 200, 1, 'px', { adv: true }), r('blob.maxSize', 'Max box size', 40, 1200, 10, 'px', { adv: true }),
+          ],
+        },
+        {
+          title: 'Shape & style', colorGroup: 'blob', controls: [
+            sel('blob.shape', 'Shape', [['rect', 'Rectangle'], ['square', 'Square'], ['circle', 'Circle'], ['rounded', 'Rounded'], ['brackets', 'Corner brackets only'], ['cross', 'Crosshair only'], ['reticle', 'Target reticle'], ['double', 'Double box'], ['dashed', 'Dashed box'], ['hex', 'Hexagon'], ['glow', 'Glow orb (classic)']]),
+            r('blob.lineW', 'Line thickness', 0.5, 6, 0.1, 'px'),
+            sel('blob.style', 'Inside the box', [['outline', 'Outline only'], ['filled', 'Filled'], ['invert', 'Inverted'], ['threshold', 'Threshold 1-bit'], ['pixel', 'Pixelated'], ['blur', 'Blurred / frosted'], ['zoom', 'Zoomed (magnifier)'], ['tint', 'Colour tint'], ['glitch', 'Glitch split']]),
+            r('blob.styledPct', 'Boxes styled', 0, 100, 1, '%', { show: '!blob.style=outline' }), t('blob.styleFlash', 'Style flashes on hits (all boxes)'),
+          ],
+        },
+        { title: 'Link lines', colorGroup: 'blob', controls: [sel('blob.link', 'Links', [['mst', 'Spanning tree'], ['chain', 'Chain'], ['near', 'Nearest neighbours'], ['center', 'To main blob'], ['none', 'None']]), r('blob.linkW', 'Thickness', 0.5, 6, 0.1, 'px'), r('blob.linkOpacity', 'Opacity', 5, 100, 1, '%'), t('blob.linkDash', 'Dashed')] },
+        {
+          title: 'Labels & text', colorGroup: 'blob', controls: [
+            sel('blob.labelMode', 'Label shows', [['id', 'ID (OBJ 07)'], ['conf', 'Confidence'], ['coords', 'Coordinates'], ['rand', 'Random number'], ['hex', 'Hex code'], ['word', 'Word'], ['wordnum', 'Word + number'], ['mixed', 'Mixed (cycle)'], ['none', 'No label']]),
+            r('blob.fontSize', 'Font size', 7, 32, 1, 'px'), seg('blob.labelPos', 'Position', [['top', 'TOP'], ['bottom', 'BOTTOM'], ['inside', 'INSIDE'], ['random', 'RANDOM']]),
+            t('blob.upper', 'Uppercase'), t('blob.coords', 'X/Y under main boxes'), t('blob.readout', 'HUD readout'),
+            { type: 'text', k: 'blob.customWords', label: 'Custom words (comma or new line)', placeholder: 'YOUR DJ NAME, VENUE, …' },
+          ],
+        },
+        {
+          title: 'Random characters', controls: [
+            sel('blob.glyphs', 'Glyphs', [['latin', 'A–Z 0–9'], ['latin+sym', 'A–Z 0–9 + symbols'], ['katakana', 'Katakana'], ['all', 'All']]),
+            r('blob.scrSpeed', 'Scramble speed', 1, 60, 1, '/s'), r('blob.resolve', 'Resolve time', 50, 2000, 10, 'ms'), t('blob.reroll', 'New word on each hit'), r('blob.scrAudio', 'Audio drives scramble', 0, 100, 1, '%'),
+          ],
+        },
+        {
+          title: 'Audio reaction', controls: [
+            sel('blob.band', 'Reacts to', BANDS), r('blob.bandThr', 'Hit threshold', 10, 100, 1, '%'), r('blob.bandCooldown', 'Cooldown', 40, 2000, 10, 'ms'),
+            { type: 'hint', text: 'Each reaction: 0 = off.' },
+            r('blob.rFlash', 'Flash inverted', 0, 100, 1, '%'), r('blob.rGrow', 'Grow', 0, 100, 1, '%'), r('blob.rJitter', 'Jitter / shake', 0, 100, 1, '%'),
+            r('blob.rScramble', 'Scramble on hit', 0, 100, 1, '%'), r('blob.rColor', 'Colour shift to accent', 0, 100, 1, '%'), r('blob.rLine', 'Line pulse', 0, 100, 1, '%'), r('blob.rGhost', 'Ghost boxes', 0, 100, 1, '%'),
+            t('blob.accentOn', 'Accent colour on main blob'),
+          ],
+        },
+      ],
+    },
+
+    /* ============ 10 HAND ============ */
+    {
+      id: 'hand', tab: 'Hand', title: 'HAND TRACKING', sub: '10 / GESTURE',
+      icon: '<path d="M18 8.5V3a1 1 0 0 0-2 0v5M14 7.5V2a1 1 0 0 0-2 0v6M10 8.5V4a1 1 0 0 0-2 0v7M6 12V8a1 1 0 0 0-2 0v7c0 5 3 7 8 7s8-3 8-7v-3a1 1 0 0 0-2 0"/>',
+      sections: [
+        {
+          title: 'Tracking', controls: [
+            t('hand.on', 'Hand tracking'),
+            seg('hand.model', 'Model', [['lite', 'LITE'], ['full', 'FULL']], { show: 'hand.on' }),
+            r('hand.maxHands', 'Max hands', 1, 4, 1, '', { show: 'hand.on' }),
+            r('hand.confidence', 'Min confidence', 20, 100, 1, '%', { show: 'hand.on' }),
+            r('hand.smooth', 'Smoothing', 0, 95, 1, '%', { show: 'hand.on' }),
+          ],
+        },
+        {
+          title: 'Skeleton overlay', colorGroup: 'hand', controls: [
+            t('hand.skeleton', 'Show skeleton'),
+            c('hand.skelColor', 'Skeleton colour', { show: 'hand.skeleton' }),
+            r('hand.skelWidth', 'Line width', 0.5, 6, 0.5, 'px', { show: 'hand.skeleton' }),
+            r('hand.camOpacity', 'Camera opacity', 0, 100, 1, '%'),
+          ],
+        },
+        {
+          title: 'Gesture control', controls: [
+            sel('hand.gesture', 'Primary gesture', [['pointer', 'Point to control'], ['grab', 'Grab & throw'], ['scale', 'Two-hand scale'], ['theremin', 'Finger theremin']]),
+            t('hand.macros', 'Gesture macros'),
+            sel('hand.macroSlot1', 'Fist action', [['none', 'None'], ['strobe', 'Toggle strobe'], ['invert', 'Invert colours'], ['freeze', 'Freeze frame'], ['burst', 'Burst model']], { show: 'hand.macros' }),
+            sel('hand.macroSlot2', 'Open palm action', [['none', 'None'], ['strobe', 'Toggle strobe'], ['invert', 'Invert colours'], ['freeze', 'Freeze frame'], ['burst', 'Burst model']], { show: 'hand.macros' }),
+          ],
+        },
+        {
+          title: 'XY Pad mode', controls: [
+            t('hand.xyPad', 'XY Pad (index finger)'),
+            { type: 'hint', text: 'Maps your index fingertip to an XY pad — X/Y position drives any two parameters you assign in Settings.' },
+          ],
+        },
+        {
+          title: 'Finger theremin', controls: [
+            t('hand.theremin', 'Theremin mode'),
+            r('hand.thereminMinHz', 'Min frequency', 50, 1000, 10, 'Hz', { show: 'hand.theremin' }),
+            r('hand.thereminMaxHz', 'Max frequency', 500, 8000, 50, 'Hz', { show: 'hand.theremin' }),
+            { type: 'hint', text: 'Hand height controls pitch, distance from centre controls volume. Uses Web Audio oscillator.' },
+          ],
+        },
+        {
+          title: 'Advanced hand modes', controls: [
+            t('hand.grab', 'Grab & throw physics'),
+            r('hand.grabDecay', 'Throw decay', 10, 100, 1, '%', { show: 'hand.grab' }),
+            t('hand.twoHand', 'Two-hand scale & rotate'),
+            t('hand.pointCloud', 'Point cloud from hands'),
+            { type: 'hint', text: 'Grab & throw lets you flick 3D objects. Two-hand mode uses the distance between your hands to zoom/rotate. Point cloud maps hand landmarks as particles.' },
+          ],
+        },
+      ],
+    },
+
+    /* ============ 11 STROBE ============ */
+    {
+      id: 'strobe', tab: 'Strobe', title: 'STROBE', sub: '11 / FLASH',
+      icon: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+      sections: [
+        {
+          title: 'Strobe', custom: 'strobePad', colorGroup: 'strobe', controls: [
+            t('strobe.on', 'Strobe on'),
+            sel('strobe.type', 'Type', [['invert', 'Invert (negative)'], ['white', 'White flash'], ['color', 'Colour flash'], ['blackout', 'Black-out'], ['cycle', 'Colour cycle']]),
+            c('strobe.color', 'Flash colour', { show: 'strobe.type=color' }),
+            seg('strobe.rate', 'Rate', [['bpm', 'BPM SYNC'], ['hz', 'FREE HZ'], ['audio', 'AUDIO HIT']]),
+            seg('strobe.div', 'Note', [['1/1', '1/1'], ['1/2', '1/2'], ['1/4', '1/4'], ['1/8', '1/8'], ['1/16', '1/16']], { show: 'strobe.rate=bpm' }),
+            r('strobe.hz', 'Speed', 0.5, 15, 0.5, 'Hz', { show: 'strobe.rate=hz' }),
+            sel('strobe.band', 'Trigger band', BANDS_ON, { show: 'strobe.rate=audio' }), r('strobe.thr', 'Trigger threshold', 10, 100, 1, '%', { show: 'strobe.rate=audio' }),
+            r('strobe.duty', 'Flash length', 5, 90, 1, '%'), r('strobe.intensity', 'Intensity', 5, 100, 1, '%'), t('strobe.fade', 'Fade out'),
+            seg('strobe.layer', 'Layer', [['top', 'OVER EVERYTHING'], ['under', 'UNDER HUD']]),
+          ],
+        },
+      ],
+    },
+
+    /* ============ 12 COLOR ============ */
+    {
+      id: 'color', tab: 'Color', title: 'COLOR', sub: '12 / PALETTE',
+      icon: '<circle cx="12" cy="12" r="8.5"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 20.5c-1.5 0-2-1.2-1.2-2.4.8-1.2 0-2.6-1.4-2.6"/>',
+      sections: [
+        { title: 'Palettes', custom: 'palettes' },
+        { title: 'Background', id: 'cg-bg', controls: [c('bg.color', 'Solid colour'), c('bg.g1', 'Gradient stop 1'), c('bg.g2', 'Gradient stop 2'), c('bg.g3', 'Gradient stop 3')] },
+        { title: 'Blob HUD', id: 'cg-blob', controls: [c('blob.cBox', 'Box'), c('blob.cBracket', 'Corner brackets'), c('blob.cCross', 'Crosshair'), c('blob.cLabelBg', 'Label background'), c('blob.cLabelText', 'Label text'), c('blob.cLine', 'Link lines'), c('blob.cAccent', 'Accent (main blob)'), c('blob.cTint', 'Inside tint / fill')] },
+        { title: '3D', id: 'cg-model', controls: [c('model.cWire', 'Wireframe line'), c('model.cSolid', 'Material colour / tint'), c('model.cRim', 'Metal rim glow'), c('model.cDust', 'Dust')] },
+        { title: '3D scene effects', id: 'cg-scene', controls: [c('scene.cStars', 'Stars'), c('scene.cMotes', 'Particles'), c('scene.cRing', 'Spectrum ring'), c('scene.cGrid', 'Grid floor'), c('scene.cLaser', 'Lasers'), c('scene.cFog', 'Fog')] },
+        { title: 'Strobe', id: 'cg-strobe', controls: [c('strobe.color', 'Flash colour'), c('strobe.p1', 'Cycle 1'), c('strobe.p2', 'Cycle 2'), c('strobe.p3', 'Cycle 3'), c('strobe.p4', 'Cycle 4')] },
+        { title: 'Filters', id: 'cg-fxc', controls: [c('fxc.ink', 'Halftone / dither ink'), c('fxc.paper', 'Halftone / dither paper'), c('fxc.duoA', 'Duotone shadows'), c('fxc.duoB', 'Duotone highlights'), c('fxc.edge', 'Edge / neon line'), c('fxc.t1', 'Thermal cold'), c('fxc.t2', 'Thermal mid'), c('fxc.t3', 'Thermal hot'), c('fxc.ascii', 'ASCII ink'), c('fxc.asciiBg', 'ASCII background'), c('fxc.tint', 'Infrared / X-ray tint'), c('fxc.led', 'LED colour')] },
+      ],
+    },
+
+    /* ============ 13 EXPORT ============ */
+    {
+      id: 'output', tab: 'Export', title: 'EXPORT', sub: '13 / OUTPUT',
+      icon: '<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 13v7h16v-7"/>',
+      sections: [
+        {
+          title: 'Timeline · trim', custom: 'timeline', controls: [
+            r('out.aVol', 'Track volume in the export', 0, 150, 1, '%', { lock: true }),
+            seg('out.durMode', 'Export length', [['audio', 'MATCH AUDIO CLIP'], ['custom', 'CUSTOM']], { lock: true }),
+            r('out.dur', 'Custom length', 1, 600, 0.5, 's', { show: 'out.durMode=custom', lock: true }),
+            seg('out.extend', 'If longer than the audio clip', [['silence', 'SILENCE'], ['loop', 'LOOP AUDIO']], { show: 'out.durMode=custom', lock: true }),
+            r('out.vFadeIn', 'Fade visuals in from black', 0, 10, 0.1, 's', { lock: true }), r('out.vFadeOut', 'Fade visuals out to black', 0, 10, 0.1, 's', { lock: true }),
+          ],
+        },
+        {
+          title: 'Output', controls: [
+            seg('out.aspect', 'Aspect', [['source', 'SOURCE'], ['16:9', '16:9'], ['9:16', '9:16'], ['1:1', '1:1'], ['4:5', '4:5']], { lock: true }),
+            seg('out.size', 'Size (MATCH = source resolution)', [['720', '720p'], ['1080', '1080p'], ['1440', '1440p'], ['2160', '4K'], ['source', 'MATCH'], ['custom', 'CUSTOM']], { lock: true }),
+            { type: 'number', k: 'out.customW', label: 'Width', min: 64, max: 8192, show: 'out.size=custom', lock: true }, { type: 'number', k: 'out.customH', label: 'Height', min: 64, max: 8192, show: 'out.size=custom', lock: true },
+            seg('out.fps', 'Frame rate', [['24', '24'], ['30', '30'], ['60', '60']], { lock: true }),
+            seg('out.vq', 'Video quality', [['medium', 'SMALL FILE'], ['high', 'HIGH'], ['veryhigh', 'MAX']], { lock: true }),
+            seg('out.container', 'Format', [['auto', 'AUTO (MP4)'], ['mov', 'MOV']], { lock: true, adv: true }),
+            seg('out.quality', 'Live preview quality', [['50', '50%'], ['75', '75%'], ['100', '100%']]),
+          ],
+        },
+        {
+          title: 'Include in export', controls: [
+            t('out.incHud', 'Blob HUD'), t('out.incStrobe', 'Strobe'), t('out.incDof', 'Depth of field'),
+          ],
+        },
+        { title: 'Render', custom: 'renderBox' },
+        { title: 'Scenes', custom: 'scenes' },
+      ],
+    },
+
     /* ============ 14 TOOLS — UTILITY + CONNECTIVITY ============ */
     {
       id: 'tools', tab: 'Tools', title: 'TOOLS', sub: '14 / UTILITY',
