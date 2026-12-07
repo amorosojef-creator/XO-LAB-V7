@@ -103,7 +103,7 @@
       p.sections.forEach((s, si) => {
         const main = (s.controls || []).filter((c) => !c.adv), adv = (s.controls || []).filter((c) => c.adv);
         (s.controls || []).forEach((c) => c.k && keys.push(c.k));
-        html += '<details class="sec"' + (s.id ? ' id="' + s.id + '"' : '') + ' open><summary><span>' + esc(s.title) + '</span>' + (s.colorGroup ? '<button class="mini clink" type="button" data-color-group="' + s.colorGroup + '">COLORS</button>' : '') + '</summary><div class="sec-body">';
+        html += '<details class="sec"' + (s.id ? ' id="' + s.id + '"' : '') + (s.closed ? '' : ' open') + '><summary><span>' + esc(s.title) + '</span>' + (s.colorGroup ? '<button class="mini clink" type="button" data-color-group="' + s.colorGroup + '">COLORS</button>' : '') + '</summary><div class="sec-body">';
         if (s.custom) html += '<div class="custom" data-custom="' + s.custom + '"></div>';
         html += main.map(controlHTML).join('');
         if (adv.length) html += '<details class="adv"><summary>ADVANCED</summary>' + adv.map(controlHTML).join('') + '</details>';

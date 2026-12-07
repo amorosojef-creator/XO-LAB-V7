@@ -431,7 +431,7 @@
           ],
         },
         {
-          title: 'Bloom', controls: [
+          title: 'Bloom', closed: true, controls: [
             t('v7.bloomEffect', 'Bloom glow'),
             r('v7.bloomThreshold', 'Threshold', 10, 100, 1, '%', { show: 'v7.bloomEffect' }),
             r('v7.bloomRadius', 'Radius', 1, 40, 1, 'px', { show: 'v7.bloomEffect' }),
@@ -439,21 +439,21 @@
           ],
         },
         {
-          title: 'Vignette', controls: [
+          title: 'Vignette', closed: true, controls: [
             t('v7.vignetteEffect', 'Vignette'),
             r('v7.vignetteSize', 'Size', 10, 90, 1, '%', { show: 'v7.vignetteEffect' }),
             r('v7.vignetteSoft', 'Softness', 10, 100, 1, '%', { show: 'v7.vignetteEffect' }),
           ],
         },
         {
-          title: 'Pixelate', controls: [
+          title: 'Pixelate', closed: true, controls: [
             t('v7.pixelate', 'Pixelate'),
             r('v7.pixelSize', 'Size', 2, 40, 1, 'px', { show: 'v7.pixelate' }),
             sel('v7.pixelBand', 'Audio reactive', [['off', 'Off'], ...BANDS_ON], { show: 'v7.pixelate' }),
           ],
         },
         {
-          title: 'Wave distortion', controls: [
+          title: 'Wave distortion', closed: true, controls: [
             t('v7.waveDistort', 'Wave distort'),
             r('v7.waveAmp', 'Amplitude', 1, 50, 1, 'px', { show: 'v7.waveDistort' }),
             r('v7.waveFreq', 'Frequency', 1, 20, 1, '', { show: 'v7.waveDistort' }),
@@ -462,28 +462,28 @@
           ],
         },
         {
-          title: 'RGB glitch', controls: [
+          title: 'RGB glitch', closed: true, controls: [
             t('v7.rgbGlitch', 'RGB glitch'),
             r('v7.glitchRate', 'Rate', 1, 100, 1, '%', { show: 'v7.rgbGlitch' }),
             r('v7.glitchIntensity', 'Intensity', 10, 100, 1, '%', { show: 'v7.rgbGlitch' }),
           ],
         },
         {
-          title: 'Edge glow', controls: [
+          title: 'Edge glow', closed: true, controls: [
             t('v7.edgeGlow', 'Edge glow'),
             c('v7.edgeColor', 'Colour', { show: 'v7.edgeGlow' }),
             r('v7.edgeThreshold', 'Threshold', 5, 100, 1, '%', { show: 'v7.edgeGlow' }),
           ],
         },
         {
-          title: 'Motion trail', controls: [
+          title: 'Motion trail', closed: true, controls: [
             t('v7.motionTrail', 'Motion trail'),
             r('v7.trailLength', 'Length', 10, 100, 1, '%', { show: 'v7.motionTrail' }),
             r('v7.trailFade', 'Fade', 10, 100, 1, '%', { show: 'v7.motionTrail' }),
           ],
         },
         {
-          title: 'Radial blur', controls: [
+          title: 'Radial blur', closed: true, controls: [
             t('v7.radialBlur', 'Radial blur'),
             r('v7.radialAmount', 'Amount', 1, 50, 1, '%', { show: 'v7.radialBlur' }),
             r('v7.radialCenterX', 'Center X', 0, 100, 1, '%', { show: 'v7.radialBlur' }),
@@ -522,27 +522,27 @@
           ],
         },
         {
-          title: 'Spectrogram', controls: [
+          title: 'Spectrogram', closed: true, controls: [
             t('v7.spectrogramViz', 'Spectrogram'),
             r('v7.spectroSpeed', 'Speed', 10, 100, 1, '%', { show: 'v7.spectrogramViz' }),
             seg('v7.spectroColors', 'Colours', [['heat', 'HEAT'], ['mono', 'MONO']], { show: 'v7.spectrogramViz' }),
           ],
         },
         {
-          title: 'Bass pulse', controls: [
+          title: 'Bass pulse', closed: true, controls: [
             t('v7.bassPulse', 'Bass pulse zoom'),
             r('v7.bassPulseAmt', 'Amount', 1, 50, 1, '%', { show: 'v7.bassPulse' }),
           ],
         },
         {
-          title: 'Audio trail', controls: [
+          title: 'Audio trail', closed: true, controls: [
             t('v7.audioTrail', 'Audio trail'),
             r('v7.audioTrailSpeed', 'Speed', 10, 100, 1, '%', { show: 'v7.audioTrail' }),
             c('v7.audioTrailColor', 'Colour', { show: 'v7.audioTrail' }),
           ],
         },
         {
-          title: 'Auto zoom', controls: [
+          title: 'Auto zoom', closed: true, controls: [
             t('v7.autoZoom', 'Auto zoom'),
             r('v7.autoZoomAmt', 'Amount', 1, 30, 1, '%', { show: 'v7.autoZoom' }),
             r('v7.autoZoomSpeed', 'Speed', 1, 100, 1, '%', { show: 'v7.autoZoom' }),
@@ -550,14 +550,14 @@
           ],
         },
         {
-          title: 'Screen rotate', controls: [
+          title: 'Screen rotate', closed: true, controls: [
             t('v7.screenRotate', 'Screen rotate'),
             r('v7.rotateSpeed', 'Speed', 1, 100, 1, '%', { show: 'v7.screenRotate' }),
             sel('v7.rotateBand', 'Audio reactive', [['off', 'Off'], ...BANDS_ON], { show: 'v7.screenRotate' }),
           ],
         },
         {
-          title: 'Screen shake', controls: [
+          title: 'Screen shake', closed: true, controls: [
             t('v7.screenShake', 'Screen shake'),
             r('v7.shakeIntensity', 'Intensity', 1, 40, 1, 'px', { show: 'v7.screenShake' }),
             sel('v7.shakeBand', 'Trigger band', BANDS_ON, { show: 'v7.screenShake' }),
@@ -565,14 +565,14 @@
           ],
         },
         {
-          title: 'Tunnel zoom', controls: [
+          title: 'Tunnel zoom', closed: true, controls: [
             t('v7.tunnelZoom', 'Tunnel zoom'),
             r('v7.tunnelSpeed', 'Speed', 5, 100, 1, '%', { show: 'v7.tunnelZoom' }),
             sel('v7.tunnelBand', 'Audio reactive', BANDS, { show: 'v7.tunnelZoom' }),
           ],
         },
         {
-          title: 'Spiral overlay', controls: [
+          title: 'Spiral overlay', closed: true, controls: [
             t('v7.spiralOverlay', 'Spiral overlay'),
             r('v7.spiralSpeed', 'Speed', 1, 100, 1, '%', { show: 'v7.spiralOverlay' }),
             r('v7.spiralArms', 'Arms', 2, 12, 1, '', { show: 'v7.spiralOverlay' }),
@@ -580,7 +580,7 @@
           ],
         },
         {
-          title: 'Bounce motion', controls: [
+          title: 'Bounce motion', closed: true, controls: [
             t('v7.bounceMotion', 'Bounce'),
             r('v7.bounceSpeed', 'Speed', 5, 100, 1, '%', { show: 'v7.bounceMotion' }),
             r('v7.bounceAmt', 'Amount', 1, 50, 1, 'px', { show: 'v7.bounceMotion' }),
@@ -622,7 +622,7 @@
           ],
         },
         {
-          title: 'Countdown', controls: [
+          title: 'Countdown', closed: true, controls: [
             t('v7.countdown', 'Countdown timer'),
             { type: 'text', k: 'v7.countdownTarget', label: 'Target time (ISO)', placeholder: '2026-12-31T23:59:00', show: 'v7.countdown' },
             c('v7.countdownColor', 'Colour', { show: 'v7.countdown' }),
@@ -630,7 +630,7 @@
           ],
         },
         {
-          title: 'Logo watermark', controls: [
+          title: 'Logo watermark', closed: true, controls: [
             t('v7.logoWatermark', 'Logo watermark'),
             sel('v7.watermarkPos', 'Position', [['bottom-right', 'Bottom right'], ['bottom-left', 'Bottom left'], ['top-right', 'Top right'], ['top-left', 'Top left']], { show: 'v7.logoWatermark' }),
             r('v7.watermarkOpacity', 'Opacity', 5, 100, 1, '%', { show: 'v7.logoWatermark' }),
@@ -638,14 +638,14 @@
           ],
         },
         {
-          title: 'Beat counter', controls: [
+          title: 'Beat counter', closed: true, controls: [
             t('v7.beatCounter', 'Beat counter'),
             c('v7.beatCounterColor', 'Colour', { show: 'v7.beatCounter' }),
             r('v7.beatCounterSize', 'Size', 24, 200, 1, 'px', { show: 'v7.beatCounter' }),
           ],
         },
         {
-          title: 'Matrix rain', controls: [
+          title: 'Matrix rain', closed: true, controls: [
             t('v7.matrixRain', 'Matrix rain'),
             c('v7.matrixColor', 'Colour', { show: 'v7.matrixRain' }),
             r('v7.matrixSpeed', 'Speed', 5, 100, 1, '%', { show: 'v7.matrixRain' }),
@@ -653,7 +653,7 @@
           ],
         },
         {
-          title: 'Animated title', controls: [
+          title: 'Animated title', closed: true, controls: [
             t('v7.animTitle', 'Animated title'),
             { type: 'text', k: 'v7.titleText', label: 'Title text', placeholder: 'XO LAB', show: 'v7.animTitle' },
             sel('v7.titleStyle', 'Style', [['typewriter', 'Typewriter'], ['pulse', 'Pulse'], ['bounce', 'Bounce'], ['static', 'Static']], { show: 'v7.animTitle' }),
@@ -662,7 +662,7 @@
           ],
         },
         {
-          title: 'Snow', controls: [
+          title: 'Snow', closed: true, controls: [
             t('v7.snowParticles', 'Snow'),
             r('v7.snowCount', 'Count', 50, 1000, 50, '', { show: 'v7.snowParticles' }),
             r('v7.snowSpeed', 'Speed', 5, 100, 1, '%', { show: 'v7.snowParticles' }),
@@ -670,7 +670,7 @@
           ],
         },
         {
-          title: 'Rain', controls: [
+          title: 'Rain', closed: true, controls: [
             t('v7.rainEffect', 'Rain'),
             r('v7.rainCount', 'Count', 50, 1000, 50, '', { show: 'v7.rainEffect' }),
             r('v7.rainSpeed', 'Speed', 10, 100, 1, '%', { show: 'v7.rainEffect' }),
@@ -678,7 +678,7 @@
           ],
         },
         {
-          title: 'Smoke / fog', controls: [
+          title: 'Smoke / fog', closed: true, controls: [
             t('v7.smokeFog', 'Smoke / fog'),
             r('v7.smokeOpacity', 'Opacity', 5, 60, 1, '%', { show: 'v7.smokeFog' }),
             r('v7.smokeSpeed', 'Speed', 1, 50, 1, '%', { show: 'v7.smokeFog' }),
@@ -686,21 +686,21 @@
           ],
         },
         {
-          title: 'Lightning', controls: [
+          title: 'Lightning', closed: true, controls: [
             t('v7.lightningFlash', 'Lightning'),
             r('v7.lightningRate', 'Rate', 1, 50, 1, '%', { show: 'v7.lightningFlash' }),
             sel('v7.lightningBand', 'Trigger', [['off', 'Random'], ...BANDS_ON], { show: 'v7.lightningFlash' }),
           ],
         },
         {
-          title: 'Fire overlay', controls: [
+          title: 'Fire overlay', closed: true, controls: [
             t('v7.fireOverlay', 'Fire'),
             r('v7.fireIntensity', 'Intensity', 10, 100, 1, '%', { show: 'v7.fireOverlay' }),
             c('v7.fireColor', 'Colour', { show: 'v7.fireOverlay' }),
           ],
         },
         {
-          title: 'Laser beams', controls: [
+          title: 'Laser beams', closed: true, controls: [
             t('v7.laserBeams', 'Laser beams'),
             r('v7.laserCount', 'Count', 1, 20, 1, '', { show: 'v7.laserBeams' }),
             r('v7.laserSpeed', 'Speed', 5, 100, 1, '%', { show: 'v7.laserBeams' }),
@@ -720,7 +720,7 @@
             r('v7.brightness', 'Brightness', 20, 200, 1, '%'),
             r('v7.contrast', 'Contrast', 20, 200, 1, '%'),
             r('v7.saturation', 'Saturation', 0, 200, 1, '%'),
-            r('v7.colorTemp', 'Temperature', 0, 100, 1, '', { fmt: (v) => v < 50 ? 'Cool' : v > 50 ? 'Warm' : 'Neutral' }),
+            r('v7.colorTemp', 'Temperature', 0, 100, 1, '%'),
           ],
         },
         {
@@ -773,32 +773,32 @@
         },
         {
           title: 'Screenshot', controls: [
-            { type: 'button', k: 'v7.screenshot', label: '📸 Take screenshot' },
+            t('v7.screenshot', 'Take screenshot'),
             { type: 'hint', text: 'Saves the current canvas frame as a PNG file.' },
           ],
         },
         {
-          title: 'Auto-pilot', controls: [
+          title: 'Auto-pilot', closed: true, controls: [
             t('v7.autoPilot', 'Auto-pilot'),
             r('v7.autoPilotInterval', 'Interval', 3, 60, 1, 's', { show: 'v7.autoPilot' }),
             { type: 'hint', text: 'Randomly toggles visual effects on a timer. Great for hands-free ambient visuals.' },
           ],
         },
         {
-          title: 'Performance recorder', controls: [
+          title: 'Performance recorder', closed: true, controls: [
             t('v7.perfRec', 'Record performance'),
             { type: 'hint', text: 'Records the canvas output as a WebM video file. Toggle off to save.' },
           ],
         },
         {
-          title: 'Set recorder', controls: [
+          title: 'Set recorder', closed: true, controls: [
             t('v7.setRec', 'Record set'),
             r('v7.setReplaySpeed', 'Replay speed', 0.25, 4, 0.25, 'x'),
             { type: 'hint', text: 'Records all parameter changes over time. Replay your entire set with instant replay.' },
           ],
         },
         {
-          title: 'Instanced geometry', controls: [
+          title: 'Instanced geometry', closed: true, controls: [
             t('v7.instanced', 'Instanced shapes'),
             sel('v7.instanceShape', 'Shape', [['cube', 'Cube'], ['sphere', 'Sphere'], ['torus', 'Torus'], ['tetra', 'Tetrahedron'], ['diamond', 'Diamond']], { show: 'v7.instanced' }),
             r('v7.instanceCount', 'Count', 10, 500, 10, '', { show: 'v7.instanced' }),
@@ -807,72 +807,72 @@
           ],
         },
         {
-          title: 'Wireframe morph', controls: [
+          title: 'Wireframe morph', closed: true, controls: [
             t('v7.wireMorph', 'Wireframe morph'),
             r('v7.wireMorphSpeed', 'Speed', 1, 100, 1, '%', { show: 'v7.wireMorph' }),
             sel('v7.wireMorphShape', 'Shape', [['sphere', 'Sphere'], ['torus', 'Torus'], ['cube', 'Cube'], ['icosa', 'Icosahedron']], { show: 'v7.wireMorph' }),
           ],
         },
         {
-          title: 'Multi-layer compositor', controls: [
+          title: 'Multi-layer compositor', closed: true, controls: [
             t('v7.layers', 'Multi-layer'),
             r('v7.layerCount', 'Layers', 2, 6, 1, '', { show: 'v7.layers' }),
             sel('v7.layerBlend', 'Blend', [['screen', 'Screen'], ['add', 'Additive'], ['multiply', 'Multiply'], ['overlay', 'Overlay'], ['difference', 'Difference']], { show: 'v7.layers' }),
           ],
         },
         {
-          title: 'FFT band splitter', controls: [
+          title: 'FFT band splitter', closed: true, controls: [
             t('v7.fftBands', 'FFT band splitter'),
             r('v7.fftBandCount', 'Bands', 4, 32, 1, '', { show: 'v7.fftBands' }),
           ],
         },
         {
-          title: 'Scene crossfader', controls: [
+          title: 'Scene crossfader', closed: true, controls: [
             r('v7.crossfader', 'A ← → B', 0, 100, 1, '%'),
             r('v7.crossfadeTime', 'Transition time', 0.1, 10, 0.1, 's'),
           ],
         },
         {
-          title: 'NDI / Spout output', controls: [
+          title: 'NDI / Spout output', closed: true, controls: [
             t('v7.ndiOut', 'NDI output'),
             { type: 'text', k: 'v7.ndiName', label: 'NDI source name', placeholder: 'XO LAB' },
             { type: 'hint', text: 'Streams to NDI-compatible receivers (desktop app only).' },
           ],
         },
         {
-          title: 'Multi display', controls: [
+          title: 'Multi display', closed: true, controls: [
             t('v7.multiDisplay', 'Multi-display'),
             seg('v7.displayLayout', 'Layout', [['mirror', 'MIRROR'], ['extend', 'EXTEND'], ['quad', 'QUAD']], { show: 'v7.multiDisplay' }),
           ],
         },
         {
-          title: 'Collab mode', controls: [
+          title: 'Collab mode', closed: true, controls: [
             t('v7.collab', 'WebRTC collab'),
             { type: 'text', k: 'v7.collabRoom', label: 'Room name', placeholder: 'my-room' },
             seg('v7.collabRole', 'Role', [['host', 'HOST'], ['guest', 'GUEST']], { show: 'v7.collab' }),
           ],
         },
         {
-          title: 'Phone as controller', controls: [
+          title: 'Phone as controller', closed: true, controls: [
             t('v7.phoneCtrl', 'Phone controller'),
             { type: 'text', k: 'v7.phoneCode', label: 'Connection code', placeholder: 'auto-generated' },
           ],
         },
         {
-          title: 'Gesture recorder', controls: [
+          title: 'Gesture recorder', closed: true, controls: [
             t('v7.gestureRec', 'Record gestures'),
             t('v7.gestureLoop', 'Loop playback', { show: 'v7.gestureRec' }),
             r('v7.gestureSlots', 'Slots', 1, 8, 1, '', { show: 'v7.gestureRec' }),
           ],
         },
         {
-          title: 'AI scene generator', controls: [
+          title: 'AI scene generator', closed: true, controls: [
             t('v7.aiScene', 'AI auto-scene'),
             { type: 'text', k: 'v7.aiPrompt', label: 'Describe your scene', placeholder: 'dark techno club with lasers' },
           ],
         },
         {
-          title: 'Theme engine', controls: [
+          title: 'Theme engine', closed: true, controls: [
             seg('v7.theme', 'UI Theme', [['dark', 'DARK'], ['light', 'LIGHT'], ['neon', 'NEON'], ['custom', 'CUSTOM']]),
             c('v7.customBg', 'Background', { show: 'v7.theme=custom' }),
             c('v7.customAccent', 'Accent', { show: 'v7.theme=custom' }),
