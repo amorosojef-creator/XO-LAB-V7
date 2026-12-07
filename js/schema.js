@@ -1,4 +1,4 @@
-/* XO LAB — panel schema. Every control is data; ui.js builds and binds it. */
+/* XO LAB V8 — panel schema. Every control is data; ui.js builds and binds it. */
 (function () {
   'use strict';
   const XO = window.XO;
@@ -27,6 +27,7 @@
   MOTION_CONTROLS.push(t('model.inertia', 'Drag keeps gliding (inertia)', { adv: true }));
 
   XO.SCHEMA = [
+    /* ============ 01 MEDIA ============ */
     {
       id: 'media', tab: 'Media', title: 'MEDIA', sub: '01 / INPUT',
       icon: '<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M12 8v8M8 12h8"/>',
@@ -65,6 +66,7 @@
         },
       ],
     },
+    /* ============ 02 3D ============ */
     {
       id: 'model', tab: '3D', title: '3D OBJECT', sub: '02 / MODEL',
       icon: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
@@ -129,6 +131,7 @@
         },
       ],
     },
+    /* ============ 03 BLOB ============ */
     {
       id: 'blob', tab: 'Blob', title: 'BLOB TRACKING', sub: '03 / DETECT',
       icon: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/>',
@@ -180,6 +183,7 @@
         },
       ],
     },
+    /* ============ 04 FX ============ */
     {
       id: 'fx', tab: 'FX', title: 'FX', sub: '04 / FILTERS + DOF',
       icon: '<path d="M4 20L20 4M6 4v4M4 6h4M17 15v4M15 17h4M11 3.5l1 1M3.5 11l1 1"/>',
@@ -195,6 +199,7 @@
         },
       ],
     },
+    /* ============ 05 STROBE ============ */
     {
       id: 'strobe', tab: 'Strobe', title: 'STROBE', sub: '05 / FLASH',
       icon: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
@@ -214,6 +219,7 @@
         },
       ],
     },
+    /* ============ 06 COLOR ============ */
     {
       id: 'color', tab: 'Color', title: 'COLOR', sub: '06 / PALETTE',
       icon: '<circle cx="12" cy="12" r="8.5"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 20.5c-1.5 0-2-1.2-1.2-2.4.8-1.2 0-2.6-1.4-2.6"/>',
@@ -227,6 +233,7 @@
         { title: 'Filters', id: 'cg-fxc', controls: [c('fxc.ink', 'Halftone / dither ink'), c('fxc.paper', 'Halftone / dither paper'), c('fxc.duoA', 'Duotone shadows'), c('fxc.duoB', 'Duotone highlights'), c('fxc.edge', 'Edge / neon line'), c('fxc.t1', 'Thermal cold'), c('fxc.t2', 'Thermal mid'), c('fxc.t3', 'Thermal hot'), c('fxc.ascii', 'ASCII ink'), c('fxc.asciiBg', 'ASCII background'), c('fxc.tint', 'Infrared / X-ray tint'), c('fxc.led', 'LED colour')] },
       ],
     },
+    /* ============ 07 EXPORT ============ */
     {
       id: 'output', tab: 'Export', title: 'EXPORT', sub: '07 / OUTPUT',
       icon: '<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 13v7h16v-7"/>',
@@ -260,6 +267,7 @@
         { title: 'Scenes', custom: 'scenes' },
       ],
     },
+    /* ============ 08 HAND ============ */
     {
       id: 'hand', tab: 'Hand', title: 'HAND TRACKING', sub: '08 / GESTURE',
       icon: '<path d="M18 8.5V3a1 1 0 0 0-2 0v5M14 7.5V2a1 1 0 0 0-2 0v6M10 8.5V4a1 1 0 0 0-2 0v7M6 12V8a1 1 0 0 0-2 0v7c0 5 3 7 8 7s8-3 8-7v-3a1 1 0 0 0-2 0"/>',
@@ -314,8 +322,9 @@
         },
       ],
     },
+    /* ============ 09 V7 — CORE FEATURES ============ */
     {
-      id: 'v7', tab: 'V7', title: 'V7 FEATURES', sub: '09 / NEW',
+      id: 'v7', tab: 'Live', title: 'LIVE FX', sub: '09 / CORE',
       icon: '<path d="M12 2l3 6 6 1-4.5 4 1.5 6-6-3.5L6 19l1.5-6L3 9l6-1z"/>',
       sections: [
         {
@@ -345,7 +354,7 @@
           ],
         },
         {
-          title: 'Sound-to-3D terrain', controls: [
+          title: 'Audio terrain', controls: [
             t('v7.terrain', 'Audio terrain'),
             r('v7.terrainRes', 'Resolution', 16, 128, 8, '', { show: 'v7.terrain' }),
             r('v7.terrainHeight', 'Height', 0, 100, 1, '%', { show: 'v7.terrain' }),
@@ -386,6 +395,408 @@
             r('v7.beatPulse', 'Pulse intensity', 0, 100, 1, '%', { show: 'v7.beatSync' }),
           ],
         },
+      ],
+    },
+    /* ============ 10 FX+ — POST-PROCESSING ============ */
+    {
+      id: 'fxplus', tab: 'FX+', title: 'POST-FX', sub: '10 / PROCESS',
+      icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/>',
+      sections: [
+        {
+          title: 'Chromatic aberration', controls: [
+            t('v7.chromaAberr', 'Chromatic aberration'),
+            r('v7.chromaAmount', 'Amount', 1, 20, 1, 'px', { show: 'v7.chromaAberr' }),
+            sel('v7.chromaBand', 'Audio reactive', [['off', 'Off'], ...BANDS_ON], { show: 'v7.chromaAberr' }),
+          ],
+        },
+        {
+          title: 'VHS effect', controls: [
+            t('v7.vhsEffect', 'VHS'),
+            r('v7.vhsIntensity', 'Intensity', 10, 100, 1, '%', { show: 'v7.vhsEffect' }),
+            r('v7.vhsTracking', 'Tracking noise', 0, 100, 1, '%', { show: 'v7.vhsEffect' }),
+          ],
+        },
+        {
+          title: 'CRT monitor', controls: [
+            t('v7.crtEffect', 'CRT effect'),
+            r('v7.crtCurve', 'Curve', 0, 100, 1, '%', { show: 'v7.crtEffect' }),
+            t('v7.crtScanlines', 'Scanlines', { show: 'v7.crtEffect' }),
+          ],
+        },
+        {
+          title: 'Film grain', controls: [
+            t('v7.filmGrain', 'Film grain'),
+            r('v7.grainAmount', 'Amount', 5, 100, 1, '%', { show: 'v7.filmGrain' }),
+            r('v7.grainSpeed', 'Speed', 5, 100, 1, '%', { show: 'v7.filmGrain' }),
+          ],
+        },
+        {
+          title: 'Bloom', controls: [
+            t('v7.bloomEffect', 'Bloom glow'),
+            r('v7.bloomThreshold', 'Threshold', 10, 100, 1, '%', { show: 'v7.bloomEffect' }),
+            r('v7.bloomRadius', 'Radius', 1, 40, 1, 'px', { show: 'v7.bloomEffect' }),
+            r('v7.bloomIntensity', 'Intensity', 10, 100, 1, '%', { show: 'v7.bloomEffect' }),
+          ],
+        },
+        {
+          title: 'Vignette', controls: [
+            t('v7.vignetteEffect', 'Vignette'),
+            r('v7.vignetteSize', 'Size', 10, 90, 1, '%', { show: 'v7.vignetteEffect' }),
+            r('v7.vignetteSoft', 'Softness', 10, 100, 1, '%', { show: 'v7.vignetteEffect' }),
+          ],
+        },
+        {
+          title: 'Pixelate', controls: [
+            t('v7.pixelate', 'Pixelate'),
+            r('v7.pixelSize', 'Size', 2, 40, 1, 'px', { show: 'v7.pixelate' }),
+            sel('v7.pixelBand', 'Audio reactive', [['off', 'Off'], ...BANDS_ON], { show: 'v7.pixelate' }),
+          ],
+        },
+        {
+          title: 'Wave distortion', controls: [
+            t('v7.waveDistort', 'Wave distort'),
+            r('v7.waveAmp', 'Amplitude', 1, 50, 1, 'px', { show: 'v7.waveDistort' }),
+            r('v7.waveFreq', 'Frequency', 1, 20, 1, '', { show: 'v7.waveDistort' }),
+            r('v7.waveSpeed', 'Speed', 1, 100, 1, '%', { show: 'v7.waveDistort' }),
+            sel('v7.waveBand', 'Audio reactive', [['off', 'Off'], ...BANDS_ON], { show: 'v7.waveDistort' }),
+          ],
+        },
+        {
+          title: 'RGB glitch', controls: [
+            t('v7.rgbGlitch', 'RGB glitch'),
+            r('v7.glitchRate', 'Rate', 1, 100, 1, '%', { show: 'v7.rgbGlitch' }),
+            r('v7.glitchIntensity', 'Intensity', 10, 100, 1, '%', { show: 'v7.rgbGlitch' }),
+          ],
+        },
+        {
+          title: 'Edge glow', controls: [
+            t('v7.edgeGlow', 'Edge glow'),
+            c('v7.edgeColor', 'Colour', { show: 'v7.edgeGlow' }),
+            r('v7.edgeThreshold', 'Threshold', 5, 100, 1, '%', { show: 'v7.edgeGlow' }),
+          ],
+        },
+        {
+          title: 'Motion trail', controls: [
+            t('v7.motionTrail', 'Motion trail'),
+            r('v7.trailLength', 'Length', 10, 100, 1, '%', { show: 'v7.motionTrail' }),
+            r('v7.trailFade', 'Fade', 10, 100, 1, '%', { show: 'v7.motionTrail' }),
+          ],
+        },
+        {
+          title: 'Radial blur', controls: [
+            t('v7.radialBlur', 'Radial blur'),
+            r('v7.radialAmount', 'Amount', 1, 50, 1, '%', { show: 'v7.radialBlur' }),
+            r('v7.radialCenterX', 'Center X', 0, 100, 1, '%', { show: 'v7.radialBlur' }),
+            r('v7.radialCenterY', 'Center Y', 0, 100, 1, '%', { show: 'v7.radialBlur' }),
+          ],
+        },
+      ],
+    },
+    /* ============ 11 VIZ — AUDIO VISUALIZERS + MOTION ============ */
+    {
+      id: 'viz', tab: 'Viz', title: 'VISUALIZERS', sub: '11 / AUDIO + MOTION',
+      icon: '<path d="M4 12h2v4H4zM8 8h2v8H8zM12 4h2v16h-2zM16 9h2v6h-2zM20 11h2v2h-2z"/>',
+      sections: [
+        {
+          title: 'Spectrum bars', controls: [
+            t('v7.spectrumBars', 'Spectrum bars'),
+            seg('v7.spectrumPos', 'Position', [['bottom', 'BOTTOM'], ['top', 'TOP']], { show: 'v7.spectrumBars' }),
+            r('v7.spectrumHeight', 'Height', 5, 60, 1, '%', { show: 'v7.spectrumBars' }),
+            c('v7.spectrumColor', 'Colour', { show: 'v7.spectrumBars' }),
+          ],
+        },
+        {
+          title: 'Waveform scope', controls: [
+            t('v7.waveScope', 'Waveform scope'),
+            c('v7.waveScopeColor', 'Colour', { show: 'v7.waveScope' }),
+            r('v7.waveScopeHeight', 'Height', 5, 80, 1, '%', { show: 'v7.waveScope' }),
+            seg('v7.waveScopePos', 'Position', [['center', 'CENTER'], ['top', 'TOP'], ['bottom', 'BOTTOM']], { show: 'v7.waveScope' }),
+          ],
+        },
+        {
+          title: 'Circular visualizer', controls: [
+            t('v7.circularViz', 'Circular viz'),
+            r('v7.circVizRadius', 'Radius', 5, 45, 1, '%', { show: 'v7.circularViz' }),
+            c('v7.circVizColor', 'Colour', { show: 'v7.circularViz' }),
+            seg('v7.circVizStyle', 'Style', [['bars', 'BARS'], ['wave', 'WAVE']], { show: 'v7.circularViz' }),
+          ],
+        },
+        {
+          title: 'Spectrogram', controls: [
+            t('v7.spectrogramViz', 'Spectrogram'),
+            r('v7.spectroSpeed', 'Speed', 10, 100, 1, '%', { show: 'v7.spectrogramViz' }),
+            seg('v7.spectroColors', 'Colours', [['heat', 'HEAT'], ['mono', 'MONO']], { show: 'v7.spectrogramViz' }),
+          ],
+        },
+        {
+          title: 'Bass pulse', controls: [
+            t('v7.bassPulse', 'Bass pulse zoom'),
+            r('v7.bassPulseAmt', 'Amount', 1, 50, 1, '%', { show: 'v7.bassPulse' }),
+          ],
+        },
+        {
+          title: 'Audio trail', controls: [
+            t('v7.audioTrail', 'Audio trail'),
+            r('v7.audioTrailSpeed', 'Speed', 10, 100, 1, '%', { show: 'v7.audioTrail' }),
+            c('v7.audioTrailColor', 'Colour', { show: 'v7.audioTrail' }),
+          ],
+        },
+        {
+          title: 'Auto zoom', controls: [
+            t('v7.autoZoom', 'Auto zoom'),
+            r('v7.autoZoomAmt', 'Amount', 1, 30, 1, '%', { show: 'v7.autoZoom' }),
+            r('v7.autoZoomSpeed', 'Speed', 1, 100, 1, '%', { show: 'v7.autoZoom' }),
+            sel('v7.autoZoomBand', 'Audio reactive', [['off', 'Off'], ...BANDS_ON], { show: 'v7.autoZoom' }),
+          ],
+        },
+        {
+          title: 'Screen rotate', controls: [
+            t('v7.screenRotate', 'Screen rotate'),
+            r('v7.rotateSpeed', 'Speed', 1, 100, 1, '%', { show: 'v7.screenRotate' }),
+            sel('v7.rotateBand', 'Audio reactive', [['off', 'Off'], ...BANDS_ON], { show: 'v7.screenRotate' }),
+          ],
+        },
+        {
+          title: 'Screen shake', controls: [
+            t('v7.screenShake', 'Screen shake'),
+            r('v7.shakeIntensity', 'Intensity', 1, 40, 1, 'px', { show: 'v7.screenShake' }),
+            sel('v7.shakeBand', 'Trigger band', BANDS_ON, { show: 'v7.screenShake' }),
+            r('v7.shakeThr', 'Threshold', 10, 100, 1, '%', { show: 'v7.screenShake' }),
+          ],
+        },
+        {
+          title: 'Tunnel zoom', controls: [
+            t('v7.tunnelZoom', 'Tunnel zoom'),
+            r('v7.tunnelSpeed', 'Speed', 5, 100, 1, '%', { show: 'v7.tunnelZoom' }),
+            sel('v7.tunnelBand', 'Audio reactive', BANDS, { show: 'v7.tunnelZoom' }),
+          ],
+        },
+        {
+          title: 'Spiral overlay', controls: [
+            t('v7.spiralOverlay', 'Spiral overlay'),
+            r('v7.spiralSpeed', 'Speed', 1, 100, 1, '%', { show: 'v7.spiralOverlay' }),
+            r('v7.spiralArms', 'Arms', 2, 12, 1, '', { show: 'v7.spiralOverlay' }),
+            c('v7.spiralColor', 'Colour', { show: 'v7.spiralOverlay' }),
+          ],
+        },
+        {
+          title: 'Bounce motion', controls: [
+            t('v7.bounceMotion', 'Bounce'),
+            r('v7.bounceSpeed', 'Speed', 5, 100, 1, '%', { show: 'v7.bounceMotion' }),
+            r('v7.bounceAmt', 'Amount', 1, 50, 1, 'px', { show: 'v7.bounceMotion' }),
+          ],
+        },
+      ],
+    },
+    /* ============ 12 OVERLAY — TEXT + ATMOSPHERE ============ */
+    {
+      id: 'overlay', tab: 'Layer', title: 'OVERLAYS', sub: '12 / TEXT + ATMO',
+      icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6"/>',
+      sections: [
+        {
+          title: 'Text overlay', controls: [
+            t('v7.textOverlay', 'Text overlay'),
+            { type: 'text', k: 'v7.textContent', label: 'Text', placeholder: 'XO LAB', show: 'v7.textOverlay' },
+            r('v7.textSize', 'Size', 12, 200, 1, 'px', { show: 'v7.textOverlay' }),
+            c('v7.textColor', 'Colour', { show: 'v7.textOverlay' }),
+            seg('v7.textPos', 'Position', [['center', 'CENTER'], ['top', 'TOP'], ['bottom', 'BOTTOM']], { show: 'v7.textOverlay' }),
+            sel('v7.textFont', 'Font', [['sans-serif', 'Sans serif'], ['serif', 'Serif'], ['monospace', 'Mono'], ['cursive', 'Cursive']], { show: 'v7.textOverlay' }),
+            r('v7.textOpacity', 'Opacity', 10, 100, 1, '%', { show: 'v7.textOverlay' }),
+          ],
+        },
+        {
+          title: 'Scrolling marquee', controls: [
+            t('v7.marqueeText', 'Marquee'),
+            { type: 'text', k: 'v7.marqueeContent', label: 'Text', placeholder: 'YOUR TEXT HERE', show: 'v7.marqueeText' },
+            r('v7.marqueeSpeed', 'Speed', 5, 100, 1, '%', { show: 'v7.marqueeText' }),
+            c('v7.marqueeColor', 'Colour', { show: 'v7.marqueeText' }),
+            r('v7.marqueeSize', 'Size', 10, 72, 1, 'px', { show: 'v7.marqueeText' }),
+          ],
+        },
+        {
+          title: 'Clock display', controls: [
+            t('v7.clockDisplay', 'Clock'),
+            seg('v7.clockFormat', 'Format', [['24h', '24H'], ['12h', '12H']], { show: 'v7.clockDisplay' }),
+            c('v7.clockColor', 'Colour', { show: 'v7.clockDisplay' }),
+            sel('v7.clockPos', 'Position', [['top-right', 'Top right'], ['top-left', 'Top left'], ['bottom-right', 'Bottom right'], ['bottom-left', 'Bottom left']], { show: 'v7.clockDisplay' }),
+          ],
+        },
+        {
+          title: 'Countdown', controls: [
+            t('v7.countdown', 'Countdown timer'),
+            { type: 'text', k: 'v7.countdownTarget', label: 'Target time (ISO)', placeholder: '2026-12-31T23:59:00', show: 'v7.countdown' },
+            c('v7.countdownColor', 'Colour', { show: 'v7.countdown' }),
+            r('v7.countdownSize', 'Size', 24, 200, 1, 'px', { show: 'v7.countdown' }),
+          ],
+        },
+        {
+          title: 'Logo watermark', controls: [
+            t('v7.logoWatermark', 'Logo watermark'),
+            sel('v7.watermarkPos', 'Position', [['bottom-right', 'Bottom right'], ['bottom-left', 'Bottom left'], ['top-right', 'Top right'], ['top-left', 'Top left']], { show: 'v7.logoWatermark' }),
+            r('v7.watermarkOpacity', 'Opacity', 5, 100, 1, '%', { show: 'v7.logoWatermark' }),
+            r('v7.watermarkSize', 'Size', 5, 40, 1, '%', { show: 'v7.logoWatermark' }),
+          ],
+        },
+        {
+          title: 'Beat counter', controls: [
+            t('v7.beatCounter', 'Beat counter'),
+            c('v7.beatCounterColor', 'Colour', { show: 'v7.beatCounter' }),
+            r('v7.beatCounterSize', 'Size', 24, 200, 1, 'px', { show: 'v7.beatCounter' }),
+          ],
+        },
+        {
+          title: 'Matrix rain', controls: [
+            t('v7.matrixRain', 'Matrix rain'),
+            c('v7.matrixColor', 'Colour', { show: 'v7.matrixRain' }),
+            r('v7.matrixSpeed', 'Speed', 5, 100, 1, '%', { show: 'v7.matrixRain' }),
+            r('v7.matrixDensity', 'Density', 10, 100, 1, '%', { show: 'v7.matrixRain' }),
+          ],
+        },
+        {
+          title: 'Animated title', controls: [
+            t('v7.animTitle', 'Animated title'),
+            { type: 'text', k: 'v7.titleText', label: 'Title text', placeholder: 'XO LAB', show: 'v7.animTitle' },
+            sel('v7.titleStyle', 'Style', [['typewriter', 'Typewriter'], ['pulse', 'Pulse'], ['bounce', 'Bounce'], ['static', 'Static']], { show: 'v7.animTitle' }),
+            c('v7.titleColor', 'Colour', { show: 'v7.animTitle' }),
+            r('v7.titleSize', 'Size', 12, 120, 1, 'px', { show: 'v7.animTitle' }),
+          ],
+        },
+        {
+          title: 'Snow', controls: [
+            t('v7.snowParticles', 'Snow'),
+            r('v7.snowCount', 'Count', 50, 1000, 50, '', { show: 'v7.snowParticles' }),
+            r('v7.snowSpeed', 'Speed', 5, 100, 1, '%', { show: 'v7.snowParticles' }),
+            r('v7.snowSize', 'Size', 1, 10, 1, 'px', { show: 'v7.snowParticles' }),
+          ],
+        },
+        {
+          title: 'Rain', controls: [
+            t('v7.rainEffect', 'Rain'),
+            r('v7.rainCount', 'Count', 50, 1000, 50, '', { show: 'v7.rainEffect' }),
+            r('v7.rainSpeed', 'Speed', 10, 100, 1, '%', { show: 'v7.rainEffect' }),
+            r('v7.rainAngle', 'Angle', 0, 45, 1, '°', { show: 'v7.rainEffect' }),
+          ],
+        },
+        {
+          title: 'Smoke / fog', controls: [
+            t('v7.smokeFog', 'Smoke / fog'),
+            r('v7.smokeOpacity', 'Opacity', 5, 60, 1, '%', { show: 'v7.smokeFog' }),
+            r('v7.smokeSpeed', 'Speed', 1, 50, 1, '%', { show: 'v7.smokeFog' }),
+            c('v7.smokeColor', 'Colour', { show: 'v7.smokeFog' }),
+          ],
+        },
+        {
+          title: 'Lightning', controls: [
+            t('v7.lightningFlash', 'Lightning'),
+            r('v7.lightningRate', 'Rate', 1, 50, 1, '%', { show: 'v7.lightningFlash' }),
+            sel('v7.lightningBand', 'Trigger', [['off', 'Random'], ...BANDS_ON], { show: 'v7.lightningFlash' }),
+          ],
+        },
+        {
+          title: 'Fire overlay', controls: [
+            t('v7.fireOverlay', 'Fire'),
+            r('v7.fireIntensity', 'Intensity', 10, 100, 1, '%', { show: 'v7.fireOverlay' }),
+            c('v7.fireColor', 'Colour', { show: 'v7.fireOverlay' }),
+          ],
+        },
+        {
+          title: 'Laser beams', controls: [
+            t('v7.laserBeams', 'Laser beams'),
+            r('v7.laserCount', 'Count', 1, 20, 1, '', { show: 'v7.laserBeams' }),
+            r('v7.laserSpeed', 'Speed', 5, 100, 1, '%', { show: 'v7.laserBeams' }),
+            c('v7.laserColor', 'Colour', { show: 'v7.laserBeams' }),
+            sel('v7.laserBand', 'Audio reactive', [['off', 'Always on'], ...BANDS_ON], { show: 'v7.laserBeams' }),
+          ],
+        },
+      ],
+    },
+    /* ============ 13 COLOR+ — COLOR GRADING ============ */
+    {
+      id: 'grade', tab: 'Grade', title: 'COLOR GRADE', sub: '13 / GRADING',
+      icon: '<circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/><path d="M11 12a4 4 0 0 0 0-5M13 12a4 4 0 0 1 0-5"/>',
+      sections: [
+        {
+          title: 'Basic grading', controls: [
+            r('v7.brightness', 'Brightness', 20, 200, 1, '%'),
+            r('v7.contrast', 'Contrast', 20, 200, 1, '%'),
+            r('v7.saturation', 'Saturation', 0, 200, 1, '%'),
+            r('v7.colorTemp', 'Temperature', 0, 100, 1, '', { fmt: (v) => v < 50 ? 'Cool' : v > 50 ? 'Warm' : 'Neutral' }),
+          ],
+        },
+        {
+          title: 'Auto colour cycle', controls: [
+            t('v7.colorCycle', 'Colour cycle'),
+            r('v7.cycleSpeed', 'Speed', 1, 100, 1, '%', { show: 'v7.colorCycle' }),
+            r('v7.cycleRange', 'Range', 10, 360, 1, '°', { show: 'v7.colorCycle' }),
+          ],
+        },
+        {
+          title: 'Duotone overlay', controls: [
+            t('v7.duotoneOverlay', 'Duotone'),
+            c('v7.duotoneA', 'Shadows', { show: 'v7.duotoneOverlay' }),
+            c('v7.duotoneB', 'Highlights', { show: 'v7.duotoneOverlay' }),
+            r('v7.duotoneBlend', 'Blend', 5, 100, 1, '%', { show: 'v7.duotoneOverlay' }),
+          ],
+        },
+        {
+          title: 'Gradient overlay', controls: [
+            t('v7.gradOverlay', 'Gradient overlay'),
+            c('v7.gradColor1', 'Colour 1', { show: 'v7.gradOverlay' }),
+            c('v7.gradColor2', 'Colour 2', { show: 'v7.gradOverlay' }),
+            r('v7.gradAngle', 'Angle', 0, 360, 1, '°', { show: 'v7.gradOverlay' }),
+            r('v7.gradBlend', 'Blend', 5, 100, 1, '%', { show: 'v7.gradOverlay' }),
+            t('v7.gradAnimate', 'Animate angle', { show: 'v7.gradOverlay' }),
+          ],
+        },
+      ],
+    },
+    /* ============ 14 TOOLS — UTILITY + CONNECTIVITY ============ */
+    {
+      id: 'tools', tab: 'Tools', title: 'TOOLS', sub: '14 / UTILITY',
+      icon: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.7-3.7a6 6 0 0 1-7.4 7.4l-6 6a2 2 0 1 1-3-3l6-6a6 6 0 0 1 7.4-7.4z"/>',
+      sections: [
+        {
+          title: 'Speed & playback', controls: [
+            r('v7.globalSpeed', 'Global speed', 10, 300, 5, '%'),
+            t('v7.slowMo', 'Slow motion'),
+            r('v7.slowMoSpeed', 'Slow-mo amount', 10, 90, 5, '%', { show: 'v7.slowMo' }),
+            t('v7.freezeFrame', 'Freeze frame'),
+            { type: 'hint', text: 'Global speed scales all animation and effect timing. Freeze holds the last frame.' },
+          ],
+        },
+        {
+          title: 'Resolution & performance', controls: [
+            r('v7.resScale', 'Resolution scale', 25, 200, 25, '%'),
+            sel('v7.fpsLimit', 'FPS limit', [['0', 'Unlimited'], ['60', '60'], ['30', '30'], ['24', '24']]),
+            { type: 'hint', text: 'Lower resolution for better performance on older devices. FPS limit caps the frame rate.' },
+          ],
+        },
+        {
+          title: 'Screenshot', controls: [
+            { type: 'button', k: 'v7.screenshot', label: '📸 Take screenshot' },
+            { type: 'hint', text: 'Saves the current canvas frame as a PNG file.' },
+          ],
+        },
+        {
+          title: 'Auto-pilot', controls: [
+            t('v7.autoPilot', 'Auto-pilot'),
+            r('v7.autoPilotInterval', 'Interval', 3, 60, 1, 's', { show: 'v7.autoPilot' }),
+            { type: 'hint', text: 'Randomly toggles visual effects on a timer. Great for hands-free ambient visuals.' },
+          ],
+        },
+        {
+          title: 'Performance recorder', controls: [
+            t('v7.perfRec', 'Record performance'),
+            { type: 'hint', text: 'Records the canvas output as a WebM video file. Toggle off to save.' },
+          ],
+        },
+        {
+          title: 'Set recorder', controls: [
+            t('v7.setRec', 'Record set'),
+            r('v7.setReplaySpeed', 'Replay speed', 0.25, 4, 0.25, 'x'),
+            { type: 'hint', text: 'Records all parameter changes over time. Replay your entire set with instant replay.' },
+          ],
+        },
         {
           title: 'Instanced geometry', controls: [
             t('v7.instanced', 'Instanced shapes'),
@@ -413,34 +824,19 @@
           title: 'FFT band splitter', controls: [
             t('v7.fftBands', 'FFT band splitter'),
             r('v7.fftBandCount', 'Bands', 4, 32, 1, '', { show: 'v7.fftBands' }),
-            { type: 'hint', text: 'Splits audio into separate frequency bands for per-band visual reactions.' },
           ],
         },
         {
           title: 'Scene crossfader', controls: [
             r('v7.crossfader', 'A ← → B', 0, 100, 1, '%'),
             r('v7.crossfadeTime', 'Transition time', 0.1, 10, 0.1, 's'),
-            { type: 'hint', text: 'Load two scenes from the Export tab and crossfade between them live.' },
-          ],
-        },
-        {
-          title: 'Performance recorder', controls: [
-            t('v7.perfRec', 'Record performance'),
-            { type: 'hint', text: 'Records the canvas output as a WebM video file. Toggle off to save.' },
-          ],
-        },
-        {
-          title: 'Set recorder', controls: [
-            t('v7.setRec', 'Record set'),
-            r('v7.setReplaySpeed', 'Replay speed', 0.25, 4, 0.25, 'x'),
-            { type: 'hint', text: 'Records all parameter changes over time. Replay your entire set with instant replay.' },
           ],
         },
         {
           title: 'NDI / Spout output', controls: [
             t('v7.ndiOut', 'NDI output'),
             { type: 'text', k: 'v7.ndiName', label: 'NDI source name', placeholder: 'XO LAB' },
-            { type: 'hint', text: 'Streams to NDI-compatible receivers and VJ software (desktop app only).' },
+            { type: 'hint', text: 'Streams to NDI-compatible receivers (desktop app only).' },
           ],
         },
         {
@@ -454,14 +850,12 @@
             t('v7.collab', 'WebRTC collab'),
             { type: 'text', k: 'v7.collabRoom', label: 'Room name', placeholder: 'my-room' },
             seg('v7.collabRole', 'Role', [['host', 'HOST'], ['guest', 'GUEST']], { show: 'v7.collab' }),
-            { type: 'hint', text: 'Jam with another XO LAB user in real-time over WebRTC.' },
           ],
         },
         {
           title: 'Phone as controller', controls: [
             t('v7.phoneCtrl', 'Phone controller'),
             { type: 'text', k: 'v7.phoneCode', label: 'Connection code', placeholder: 'auto-generated' },
-            { type: 'hint', text: 'Open xolab.app/remote on your phone and enter the code to use your phone as a touchpad controller.' },
           ],
         },
         {
@@ -469,14 +863,12 @@
             t('v7.gestureRec', 'Record gestures'),
             t('v7.gestureLoop', 'Loop playback', { show: 'v7.gestureRec' }),
             r('v7.gestureSlots', 'Slots', 1, 8, 1, '', { show: 'v7.gestureRec' }),
-            { type: 'hint', text: 'Record hand gesture sequences and play them back in a loop for automated visual control.' },
           ],
         },
         {
           title: 'AI scene generator', controls: [
             t('v7.aiScene', 'AI auto-scene'),
             { type: 'text', k: 'v7.aiPrompt', label: 'Describe your scene', placeholder: 'dark techno club with lasers' },
-            { type: 'hint', text: 'Describe a vibe and AI maps it to XO LAB parameters. Experimental feature.' },
           ],
         },
         {
